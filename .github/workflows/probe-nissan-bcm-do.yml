@@ -1,0 +1,33 @@
+name: Probe Nissan BCM Durable Object permission
+
+on:
+  push:
+    branches:
+      - codex/nissan-bcm-paid-calculator
+    paths:
+      - '.github/workflows/probe-nissan-bcm-do.yml'
+      - 'cloudflare-do-probe/**'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: github.repository == 'kaissymarji/star-mobile-downloads.' && github.ref == 'refs/heads/codex/nissan-bcm-paid-calculator'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy isolated storage probe
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare-do-probe
+          wranglerVersion: '4'
+          command: deploy --config wrangler.toml
+      - name: Confirm durable storage responds
+        run: |
+          response="$(curl --fail --silent --show-error --retry 5 --retry-delay 2 https://nissan-bcm-storage-probe.kaissymarji.workers.dev/health)"
+          node -e 'const r=JSON.parse(process.argv[1]); if(r.ok!==true||r.storage!=="durable-object") process.exit(1)' "$response"
+          echo 'Durable Object created and persisted a harmless probe value.'
