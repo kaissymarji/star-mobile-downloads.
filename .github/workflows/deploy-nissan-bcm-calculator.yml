@@ -2,13 +2,19 @@ name: Deploy Nissan BCM calculator (safe bootstrap)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - codex/nissan-bcm-paid-calculator
+    paths:
+      - '.github/workflows/deploy-nissan-bcm-calculator.yml'
+      - 'nissan-bcm-backend/**'
 
 permissions:
   contents: read
 
 jobs:
   bootstrap:
-    if: github.repository == 'kaissymarji/star-mobile-downloads.' && github.ref == 'refs/heads/main'
+    if: github.repository == 'kaissymarji/star-mobile-downloads.' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/nissan-bcm-paid-calculator')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
