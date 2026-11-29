@@ -1,0 +1,64 @@
+name: Provision Nissan BCM Cloudflare storage
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/nissan-bcm-paid-calculator
+    paths:
+      - '.github/workflows/provision-nissan-bcm-storage.yml'
+      - 'nissan-bcm-backend/scripts/provision-storage.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nissan-bcm-storage
+  cancel-in-progress: false
+
+jobs:
+  provision:
+    if: github.repository == 'kaissymarji/star-mobile-downloads.' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/nissan-bcm-paid-calculator')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Create or reuse D1 and private R2 storage
+        id: resources
+        working-directory: nissan-bcm-backend
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/provision-storage.mjs
+
+      - name: Apply D1 schema
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: nissan-bcm-backend
+          wranglerVersion: '4'
+          command: d1 execute nissan-bcm-purchases --remote --file schema.sql --yes
+
+      - name: Report storage readiness
+        env:
+          D1_ID: ${{ steps.resources.outputs.d1_id }}
+          D1_DISPOSITION: ${{ steps.resources.outputs.d1_disposition }}
+          R2_READY: ${{ steps.resources.outputs.r2_ready }}
+        run: |
+          {
+            echo '## Nissan BCM storage'
+            echo
+            echo "D1 database: nissan-bcm-purchases ($D1_DISPOSITION)"
+            echo "D1 ID for wrangler.example.toml: $D1_ID"
+            echo 'D1 schema: applied'
+            echo "Private R2 bucket: nissan-bcm-private-tables (ready: $R2_READY)"
+            if [ "$R2_READY" != 'true' ]; then
+              echo 'R2 is not ready. Check this run’s provisioning message and enable R2 or fix bucket access before uploading private tables.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
