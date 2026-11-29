@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="Star Mobile Service legacy Nissan and Infiniti BCM PIN calculator. Convert a five-character BCM code after secure PayPal checkout.">
+  <title>Nissan BCM PIN Calculator | Star Mobile Service</title>
+  <style>
+    :root{color-scheme:light;--bg:#f3f6fa;--paper:#fff;--paper2:#f7fbff;--text:#17304a;--muted:#4d647a;--border:#cfdae6;--accent:#1263b1;--accent2:#078c99;--soft:#e8f4fb;--success:#176c50;--error:#a92e3d;--shadow:0 16px 42px #17304a16}
+    :root[data-theme="dark"]{color-scheme:dark;--bg:#071522;--paper:#0d2334;--paper2:#102b40;--text:#eefaff;--muted:#b1c8d7;--border:#335870;--accent:#40ddeb;--accent2:#53e8c8;--soft:#123a4d;--success:#85eec2;--error:#ff9ca6;--shadow:0 16px 42px #0006}
+    *{box-sizing:border-box}html{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body{margin:0;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5}a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.56}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+    .shell{width:min(100% - 32px,1080px);margin-inline:auto}.topbar{background:var(--paper);border-bottom:1px solid var(--border)}.topbar .shell{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:900;line-height:1.1}.brandmark{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,#0e629c,#119ca0);color:#fff;font-size:24px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.15em;margin-top:4px}.topactions{display:flex;align-items:center;gap:12px}.backlink{font-weight:700;text-decoration:none}.theme{border:1px solid var(--border);border-radius:9px;background:var(--paper2);color:var(--text);padding:8px 11px;font-size:14px;font-weight:700}
+    .hero{padding:44px 0 28px}.eyebrow{margin:0 0 10px;color:var(--accent2);font-size:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.hero h1{margin:0;max-width:820px;font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;line-height:1.05}.intro{max-width:720px;margin:15px 0 0;color:var(--muted);font-size:18px}.pillrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.pill{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:5px 11px;background:var(--paper);color:var(--muted);font-size:13px;font-weight:750}
+    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:20px;align-items:start;padding-bottom:52px}.card{background:var(--paper);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}.calc{padding:26px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.cardhead h2{font-size:23px;margin:0;letter-spacing:-.02em}.tag{background:var(--soft);color:var(--accent);border-radius:8px;padding:6px 9px;font-size:12px;font-weight:850;white-space:nowrap}.field label{display:block;font-size:16px;font-weight:850;margin-bottom:8px}.field input{width:100%;height:58px;border:2px solid var(--border);border-radius:12px;background:var(--paper2);color:var(--text);padding:0 15px;font-size:25px;font-weight:750;letter-spacing:.13em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase}.field input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}.hint{font-size:14px;color:var(--muted);margin:8px 0 0}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:25px}.result{min-height:112px;border:1px solid var(--border);border-radius:12px;background:var(--paper2);padding:16px}.result span{display:block;color:var(--muted);font-size:14px;font-weight:750}.result output{display:block;margin-top:8px;min-height:37px;color:var(--text);font:850 30px/1.15 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em}.result output.empty{color:var(--muted)}.calculate{width:100%;min-height:50px;margin-top:20px;border:0;border-radius:11px;background:linear-gradient(120deg,#1474b7,#08a2a7);color:#fff;font-weight:900;font-size:16px}.calculate:enabled:hover,.pay:enabled:hover{filter:brightness(1.08)}.status{min-height:24px;color:var(--muted);font-size:14px;margin:14px 0 0}.status[data-kind="error"]{color:var(--error)}.status[data-kind="success"]{color:var(--success)}
+    .sidebar{display:grid;gap:16px}.purchase{padding:23px}.purchase h2{margin:0;font-size:22px;letter-spacing:-.02em}.price{display:flex;align-items:baseline;gap:7px;margin:12px 0 4px}.price strong{font-size:40px;line-height:1;letter-spacing:-.05em}.price span{color:var(--muted);font-size:14px}.purchase p{color:var(--muted);margin:12px 0 18px}.pay{width:100%;min-height:50px;border:0;border-radius:11px;background:#ffc439;color:#1c2830;font-weight:900;font-size:16px}.setup{margin:12px 0 0!important;font-size:14px;color:var(--muted)}.scope{padding:22px}.scope h2{margin:0 0 9px;font-size:18px}.scope p{margin:0;color:var(--muted);font-size:14px}.scope p+p{margin-top:12px}.footer{border-top:1px solid var(--border);padding:22px 0 32px;color:var(--muted);font-size:14px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding-top:30px}.intro{font-size:16px}.calc{padding:20px}.purchase{padding:20px}}
+    @media(max-width:480px){.shell{width:min(100% - 22px,1080px)}.topbar .shell{min-height:65px}.brand{font-size:13px}.brandmark{width:35px;height:35px;font-size:20px}.brand small{font-size:9px}.backlink{font-size:13px}.theme{font-size:12px}.results{gap:9px}.result{padding:12px;min-height:96px}.result output{font-size:24px}.cardhead h2{font-size:20px}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="shell">
+    <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">⌘</span><span>STAR MOBILE SERVICE<small>ECU COMMAND CENTER</small></span></a>
+    <div class="topactions"><a class="backlink" href="index.html">Downloads</a><button class="theme" id="themeButton" type="button" aria-label="Switch color theme">Dark mode</button></div>
+  </div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">Online tool · Nissan / Infiniti</p>
+      <h1 id="pageTitle">BCM PIN calculator</h1>
+      <p class="intro">Enter a five-character BCM code to retrieve the legacy four-digit Old Password and New Password after secure checkout.</p>
+      <div class="pillrow"><span class="pill">5 hexadecimal characters</span><span class="pill">Old + new results</span><span class="pill">One calculation · $5</span></div>
+    </section>
+    <div class="layout">
+      <section class="card calc" aria-labelledby="calcTitle">
+        <div class="cardhead"><h2 id="calcTitle">PINCodeTool</h2><span class="tag">BCM 5 → PIN 4</span></div>
+        <div class="field"><label for="bcmCode">PIN / BCM code</label><input id="bcmCode" type="text" inputmode="text" maxlength="5" pattern="[0-9A-Fa-f]{5}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="A1B2C" aria-describedby="codeHint"><p class="hint" id="codeHint">Use exactly five characters: 0–9 and A–F.</p></div>
+        <div class="results" aria-live="polite"><div class="result"><span>Old Password</span><output id="oldPin" class="empty" aria-label="Old Password">—</output></div><div class="result"><span>New Password</span><output id="newPin" class="empty" aria-label="New Password">—</output></div></div>
+        <button id="calculateButton" class="calculate" type="button" disabled>Calculate</button>
+        <p id="calcStatus" class="status" role="status" aria-live="polite">Complete checkout to unlock the calculation.</p>
+      </section>
+      <aside class="sidebar">
+        <section class="card purchase" aria-labelledby="purchaseTitle"><h2 id="purchaseTitle">Unlock a calculation</h2><div class="price"><strong>$5.00</strong><span>USD · one BCM code</span></div><p>Pay through PayPal. Once payment is verified, return to this tab and calculate your code. Keep this tab open during checkout.</p><button id="payButton" class="pay" type="button" disabled>Continue to PayPal</button><p id="payStatus" class="setup" role="status" aria-live="polite">Checkout setup is in progress. No payment will be taken on this page yet.</p></section>
+        <section class="card scope"><h2>Supported format</h2><p>This tool covers the legacy Nissan / Infiniti five-character hexadecimal BCM code. Other Nissan systems with longer inputs use different calculations.</p><p>Your BCM code is sent to the Star Mobile Cloudflare calculator only when you press Calculate. It is not sent to PayPal.</p></section>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="shell">Star Mobile Service · Independent tool for the legacy BCM format. Confirm the resulting code is appropriate for the vehicle.</div></footer>
+  <script>
+  (() => {
+    'use strict';
+    // Set to the verified Cloudflare Worker origin only after payment and calculation tests pass.
+    const API_BASE = '';
+    const THEME_KEY = 'star-mobile-download-theme-v1';
+    const STORE = {order:'nissan-bcm-order-v1',claim:'nissan-bcm-claim-v1',access:'nissan-bcm-access-v1',code:'nissan-bcm-code-v1'};
+    const $ = id => document.getElementById(id);
+    const input = $('bcmCode'), oldPin = $('oldPin'), newPin = $('newPin');
+    const calcButton = $('calculateButton'), payButton = $('payButton');
+    const calcStatus = $('calcStatus'), payStatus = $('payStatus');
+    const base = API_BASE.replace(/\/$/, '');
+    let accessToken = '';
+    let busy = false;
+
+    function setStatus(node, message, kind = '') { node.textContent = message; node.dataset.kind = kind; }
+    function resetResults() { oldPin.textContent = '—'; newPin.textContent = '—'; oldPin.classList.add('empty'); newPin.classList.add('empty'); }
+    function getStore(key) { try { return sessionStorage.getItem(key) || ''; } catch (_) { return ''; } }
+    function putStore(key, value) { try { sessionStorage.setItem(key, value); return true; } catch (_) { return false; } }
+    function clearStore() { try { for (const key of Object.values(STORE)) sessionStorage.removeItem(key); } catch (_) {} }
+    function normalizedCode() { return input.value.trim().toUpperCase(); }
+    function validCode() { return /^[0-9A-F]{5}$/.test(normalizedCode()); }
+    function ready() { calcButton.disabled = busy || !accessToken || !validCode(); payButton.disabled = busy || !configured() || !validCode() || !!accessToken; }
+    function configured() { try { const url = new URL(base); return url.protocol === 'https:' && !!url.hostname; } catch (_) { return false; } }
+    function api(path, options = {}) {
+      return fetch(base + path, {mode:'cors', cache:'no-store', credentials:'omit', ...options}).then(async response => {
+        let data = null;
+        try { data = await response.json(); } catch (_) {}
+        if (!response.ok) throw new Error(data?.error || `Service unavailable (HTTP ${response.status}).`);
+        return data || {};
+      });
+    }
+    function renderTokenState() {
+      if (accessToken) setStatus(calcStatus, 'Payment verified. Enter your five-character code and calculate once.', 'success');
+      else setStatus(calcStatus, 'Complete checkout to unlock the calculation.');
+      ready();
+    }
+    function applyTheme(theme) {
+      const dark = theme === 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      $('themeButton').textContent = dark ? 'Light mode' : 'Dark mode';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#071522' : '#f3f6fa';
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (_) {}
+    }
+    let savedTheme = 'light';
+    try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (_) {}
+    applyTheme(savedTheme);
+    $('themeButton').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+    input.value = getStore(STORE.code);
+    input.addEventListener('input', () => { input.value = input.value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 5); resetResults(); ready(); });
+    input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); if (!calcButton.disabled) calcButton.click(); } });
+    if (!configured()) {
+      setStatus(payStatus, 'Checkout setup is in progress. No payment will be taken on this page yet.');
+      payButton.disabled = true;
+      calcButton.disabled = true;
+      return;
+    }
+    accessToken = getStore(STORE.access);
+    renderTokenState();
+    setStatus(payStatus, accessToken ? 'Payment confirmed. Complete your calculation before buying again.' : 'Enter a five-character BCM code to continue to PayPal.');
+
+    payButton.addEventListener('click', async () => {
+      if (busy || !validCode()) return;
+      if (!putStore(STORE.code, normalizedCode())) { setStatus(payStatus, 'Your browser must allow session storage for the PayPal return.', 'error'); return; }
+      busy = true; ready(); setStatus(payStatus, 'Creating a secure PayPal checkout…');
+      try {
+        const data = await api('/api/checkout', {method:'POST', headers:{'content-type':'application/json'}, body:'{}'});
+        const checkout = new URL(data.approveUrl || '');
+        if (checkout.protocol !== 'https:' || !['paypal.com','www.paypal.com','www.sandbox.paypal.com'].includes(checkout.hostname) || !data.orderId || !data.claimToken) throw new Error('Checkout response was invalid. No payment was started.');
+        if (!putStore(STORE.order, data.orderId) || !putStore(STORE.claim, data.claimToken)) throw new Error('Could not save the secure checkout state in this browser. No payment was started.');
+        window.location.assign(checkout.href);
+      } catch (error) {
+        setStatus(payStatus, error?.message || 'Could not start checkout. Please try again.', 'error');
+        busy = false; ready();
+      }
+    });
+
+    calcButton.addEventListener('click', async () => {
+      if (busy || !accessToken || !validCode()) return;
+      const code = normalizedCode();
+      busy = true; ready(); setStatus(calcStatus, 'Calculating…');
+      try {
+        const data = await api('/api/calculate', {method:'POST', headers:{'content-type':'application/json','authorization':'Bearer ' + accessToken}, body:JSON.stringify({code})});
+        for (const [node, value] of [[oldPin,data.oldPin],[newPin,data.newPin]]) {
+          node.textContent = /^\d{4}$/.test(value) ? value : 'Unavailable';
+          node.classList.remove('empty');
+        }
+        accessToken = ''; clearStore();
+        setStatus(calcStatus, 'Calculation complete. This $5 purchase has been used.', 'success');
+        setStatus(payStatus, 'Enter another BCM code to start a new $5 checkout.');
+      } catch (error) { setStatus(calcStatus, error?.message || 'Calculation failed. You can retry without paying again.', 'error'); }
+      finally { busy = false; ready(); }
+    });
+
+    async function captureReturnedOrder() {
+      const params = new URLSearchParams(window.location.search);
+      const returnedOrder = params.get('token');
+      if (!returnedOrder) return;
+      const savedOrder = getStore(STORE.order), claimToken = getStore(STORE.claim);
+      if (!savedOrder || !claimToken || savedOrder !== returnedOrder) {
+        setStatus(payStatus, 'Payment return could not be matched in this browser. Keep your PayPal receipt and contact support; do not pay again.', 'error');
+        return;
+      }
+      busy = true; ready(); setStatus(payStatus, 'Verifying your PayPal payment…');
+      try {
+        const data = await api('/api/capture', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({orderId:returnedOrder,claimToken})});
+        if (!data.accessToken || !putStore(STORE.access, data.accessToken)) throw new Error('Payment was verified, but this browser could not save access. Keep your PayPal receipt and contact support; do not pay again.');
+        accessToken = data.accessToken;
+        try { sessionStorage.removeItem(STORE.order); sessionStorage.removeItem(STORE.claim); } catch (_) {}
+        history.replaceState(null, '', window.location.pathname + window.location.hash);
+        setStatus(payStatus, 'Payment confirmed. Your calculation is ready.', 'success');
+        renderTokenState();
+      } catch (error) { setStatus(payStatus, error?.message || 'Could not verify payment. Refresh this page to retry; do not pay again.', 'error'); }
+      finally { busy = false; ready(); }
+    }
+    captureReturnedOrder();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+name = "nissan-bcm-paid-calculator"
+main = "src/index.mjs"
+compatibility_date = "2026-11-01"
+
+[vars]
+FRONTEND_URL = "https://kaissymarji.github.io/star-mobile-downloads./nissan-bcm.html"
+PAYPAL_API_BASE = "https://api-m.sandbox.paypal.com" # Change to live API after sandbox tests.
+OLD_TABLE_SHA256 = "REPLACE_WITH_PRIVATE_OLD_TABLE_SHA256"
+NEW_TABLE_SHA256 = "REPLACE_WITH_PRIVATE_NEW_TABLE_SHA256"
+# PAYPAL_MERCHANT_ID = "OPTIONAL_MERCHANT_ID"
+# Set PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET and PAYPAL_PAYEE_EMAIL as
+# Cloudflare secrets, not in this tracked config.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nissan-bcm-purchases"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "TABLES"
+bucket_name = "nissan-bcm-private-tables"

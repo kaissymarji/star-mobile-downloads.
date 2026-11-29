@@ -1,0 +1,31 @@
+name: Deploy Nissan BCM calculator (safe bootstrap)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    if: github.repository == 'kaissymarji/star-mobile-downloads.' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test calculator backend
+        working-directory: nissan-bcm-backend
+        run: npm test
+      - name: Deploy disabled Worker to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: nissan-bcm-backend
+          wranglerVersion: '4'
+          command: deploy --config wrangler.bootstrap.toml
+      - name: Confirm next step
+        run: |
+          echo 'The deployed Worker only exposes /api/health with checkoutReady=false.'
+          echo 'Do not connect the public page or take payment until PayPal credentials,'
+          echo 'authorized private R2 tables, D1 storage, and sandbox payment tests are ready.'
