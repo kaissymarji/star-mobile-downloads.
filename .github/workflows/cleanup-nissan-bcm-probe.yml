@@ -1,0 +1,29 @@
+name: Clean up Nissan BCM storage probe
+
+on:
+  push:
+    branches:
+      - codex/nissan-bcm-paid-calculator
+    paths:
+      - '.github/workflows/cleanup-nissan-bcm-probe.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    if: github.repository == 'kaissymarji/star-mobile-downloads.' && github.ref == 'refs/heads/codex/nissan-bcm-paid-calculator'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete only the isolated probe Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module -e '
+            const url = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts/nissan-bcm-storage-probe`;
+            const response = await fetch(url, { method: "DELETE", headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` } });
+            if (!response.ok) throw new Error(`Probe cleanup failed (HTTP ${response.status})`);
+            console.log("Deleted nissan-bcm-storage-probe and its probe-only storage.");
+          '
