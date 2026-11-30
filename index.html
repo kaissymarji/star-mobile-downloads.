@@ -582,13 +582,14 @@ html[data-theme="light"] #software .card-spec .interface-spec b{color:#125b92}
     <p class="app-desc interface-spec"><b>Interface:</b> Autel V200 USB and powered CEM on high-speed CAN.</p>
   </div>
   <div class="card-meta"><strong>$100 USD</strong> · one purchase includes Windows, Android, and matching source</div>
+  <div class="card-meta" title="Counts bundle recovery link clicks since November 29, 2026, not completed downloads or sales."><strong id="volvoCemBundleClicks" aria-live="polite">Loading…</strong> · download access clicks</div>
   <details class="product-details">
     <summary>Compatibility, read limits &amp; delivery</summary>
     <p>Designed for all four Volvo P1 model families listed above. In the documented beta build, only CEM hardware 8690720 has an enabled EEPROM read route; other hardware variants have not been verified. The 4 KB saved BIN contains 3 KB read live and a first 1 KB filled with FF. The Windows V200 backend completed one live bench read; the Android S26 full read and the new fast-PIN modes still need a live test.</p>
     <p>After PayPal confirms your payment, the delivery service provides the software bundle and matching GPL source. Keep your PayPal transaction ID and purchase email to recover your download.</p>
   </details>
   <a class="download-btn" href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/checkout" aria-label="Buy Volvo P1 CEM EEPROM Reader beta for $100 with PayPal">PayPal · $100</a>
-  <div class="delivery-help"><a href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/complete">Already paid? Get your bundle</a><small>Use your PayPal transaction ID and purchase email. Do not pay twice.</small></div>
+  <div class="delivery-help"><a id="volvoCemBundleLink" href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/complete">Already paid? Get your bundle</a><small>Use your PayPal transaction ID and purchase email. Do not pay twice.</small></div>
 </article>
 <article class="appcard product-card paid-card" id="km100SpecialTools" data-platform="windows" data-family="flasher" data-paid="true" data-search="med9.1 ecu flasher windows pc vag paypal autel maxivci v200 j2534 passthru" aria-labelledby="km100Title">
 <div class="card-label">WINDOWS · PAID</div>
@@ -730,6 +731,33 @@ if(boschCheckoutLink)boschCheckoutLink.addEventListener("click",()=>{
   {method:"GET",mode:"no-cors",cache:"no-store",keepalive:true}).catch(()=>{});}catch(_){}
 });
 loadBoschCheckoutCounter();
+
+const VOLVO_BUNDLE_COUNTER_KEY="kaissymarji_volvo_p1_cem_bundle_access_clicks_20261129";
+async function loadVolvoBundleCounter(){
+ const output=$("volvoCemBundleClicks");
+ if(!output)return;
+ try{
+  const response=await fetch(BOSCH_CHECKOUT_COUNTER_BASE+"get/"+VOLVO_BUNDLE_COUNTER_KEY,{cache:"no-store"});
+  if(response.status===404){output.textContent="0";return;}
+  if(!response.ok)throw new Error("Volvo bundle counter HTTP "+response.status);
+  const payload=await response.json();
+  const value=Number(payload&&payload.value);
+  if(payload==null||payload.value==null||!Number.isSafeInteger(value)||value<0)throw new Error("Invalid bundle counter");
+  output.textContent=value.toLocaleString("en-US");
+ }catch(error){
+  output.textContent="Unavailable";
+  console.warn("Volvo bundle access counter unavailable",error);
+ }
+}
+const volvoCemBundleLink=$("volvoCemBundleLink");
+if(volvoCemBundleLink)volvoCemBundleLink.addEventListener("click",()=>{
+ // Count access-link clicks only, never checkout visits or completed downloads.
+ // Preserve the existing payment and delivery navigation.
+ try{fetch(BOSCH_CHECKOUT_COUNTER_BASE+"hit/"+VOLVO_BUNDLE_COUNTER_KEY,
+  {method:"GET",mode:"no-cors",cache:"no-store",keepalive:true}).catch(()=>{});}catch(_){}
+});
+loadVolvoBundleCounter();
+
 
 const oemCount = $("oemDirectoryCount");
 const oemStatus = $("oemDirectoryCountStatus");
