@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="fiatTitle">
+  <title id="fiatTitle">Fiat logo</title>
+  <defs>
+    <linearGradient id="silver" x1="12" y1="8" x2="52" y2="57" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".24" stop-color="#aeb7c0"/>
+      <stop offset=".52" stop-color="#f4f6f8"/>
+      <stop offset=".78" stop-color="#747e88"/>
+      <stop offset="1" stop-color="#dce2e7"/>
+    </linearGradient>
+    <radialGradient id="fiatRed" cx="25" cy="20" r="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e73b49"/>
+      <stop offset=".58" stop-color="#b40d25"/>
+      <stop offset="1" stop-color="#740515"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30.25" fill="url(#silver)" stroke="#59636d" stroke-width="1.25"/>
+  <circle cx="32" cy="32" r="26.75" fill="#f7f9fa" stroke="#ffffff" stroke-width=".8"/>
+  <circle cx="32" cy="32" r="24.8" fill="url(#fiatRed)" stroke="#730414" stroke-width="1.1"/>
+  <path d="M12.7 22.2A24.8 24.8 0 0 1 50.8 13" fill="none" stroke="#ffffff" stroke-width="1.15" opacity=".28"/>
+  <g fill="#ffffff">
+    <path d="M13 22h9v3.8h-4.7v3.7h4.2v3.8h-4.2V42H13z"/>
+    <path d="M23.6 22h3.9v20h-3.9z"/>
+    <path d="M27.9 42l4.9-20h5.1l5 20h-4.1l-1-4.5h-5L31.9 42zm5.8-8.2H37l-1.65-7.4z" fill-rule="evenodd"/>
+    <path d="M43 22h10.2v3.8H50V42h-3.8V25.8H43z"/>
+  </g>
+  <circle cx="32" cy="32" r="24.8" fill="none" stroke="#ff8792" stroke-width=".65" opacity=".48"/>
+</svg>
