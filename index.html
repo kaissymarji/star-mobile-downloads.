@@ -492,6 +492,43 @@ html[data-theme="light"] #software .card-spec .interface-spec b{color:#125b92}
 .market-links .navbtn:focus-visible{position:relative;z-index:1}
 @media(max-width:510px){.head-actions .main-site{white-space:nowrap}}
 
+/* Brand-coded paid catalog cards. Variables preserve the compact grid in both themes. */
+#software .paid-card{
+  --card-accent:#e6bd73;--card-button:#554222;--card-wash:#292217;
+  --card-light:#fff7e8;--card-light-text:#6a4718;
+  border-color:var(--card-accent);
+  background:linear-gradient(145deg,var(--card-wash),#111e2d 58%);
+  box-shadow:inset 4px 0 0 var(--card-accent),0 5px 14px #0003
+}
+#software .paid-card .card-label,
+#software .paid-card .product-details summary,
+#software .paid-card .card-meta strong,
+#software .paid-card .delivery-help a{color:var(--card-accent)}
+#software .paid-card .download-btn{background:var(--card-button);border-color:var(--card-accent);color:#fff}
+#software .paid-card .download-btn:hover{background:var(--card-button);filter:brightness(1.16)}
+#porsche-m5-synchronizer{--card-accent:#f1c35d;--card-button:#60491d;--card-wash:#2b2213;--card-light:#fff6dd;--card-light-text:#6b4a00}
+#j2534-july-2024{--card-accent:#49d6ee;--card-button:#14566a;--card-wash:#0d2931;--card-light:#e3f7fb;--card-light-text:#096178}
+#frm3-jlr-bcm{--card-accent:#49d3a7;--card-button:#175d47;--card-wash:#0d2721;--card-light:#e2f7ef;--card-light-text:#12634a}
+#bosch-vin-change{--card-accent:#ff6570;--card-button:#712a33;--card-wash:#2c171b;--card-light:#fde9eb;--card-light-text:#8b1e2d}
+#volvo-p1-cem-reader{--card-accent:#65b3ff;--card-button:#234f78;--card-wash:#132339;--card-light:#e8f3ff;--card-light-text:#175c99}
+#fiat-bcm-v200-suite{--card-accent:#ff655c;--card-button:#782925;--card-wash:#321719;--card-light:#ffe9e7;--card-light-text:#9d211b}
+#km100SpecialTools{--card-accent:#ffbd52;--card-button:#68491d;--card-wash:#2b2214;--card-light:#fff2d8;--card-light-text:#805300}
+#me7-flasher{--card-accent:#b69aff;--card-button:#4a3a73;--card-wash:#221c31;--card-light:#f0ebff;--card-light-text:#5d4299}
+.brand-card-logo{display:block;flex:none;width:42px;height:42px;object-fit:contain;border-radius:50%;background:#f7f9fa;padding:2px;box-shadow:0 0 0 1px #ffffff66,0 3px 9px #0005}
+html[data-theme="light"] #software .paid-card{
+  border-color:var(--card-accent);
+  background:linear-gradient(145deg,var(--card-light),#fff 56%);
+  box-shadow:inset 4px 0 0 var(--card-accent),0 2px 5px #28476610
+}
+html[data-theme="light"] #software .paid-card .card-label,
+html[data-theme="light"] #software .paid-card .product-details summary,
+html[data-theme="light"] #software .paid-card .card-meta strong,
+html[data-theme="light"] #software .paid-card .delivery-help a{color:var(--card-light-text)}
+html[data-theme="light"] #software .paid-card .download-btn{
+  background:var(--card-light);color:var(--card-light-text);border-color:var(--card-accent)
+}
+html[data-theme="light"] #software .paid-card .download-btn:hover{background:var(--card-light);filter:brightness(.96)}
+
 #software .delivery-help{font-size:11px;line-height:1.35;padding-top:4px}
 #software .delivery-help a{color:var(--cyan);font-weight:750;text-decoration:underline;text-underline-offset:2px}
 #software .delivery-help small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
@@ -604,7 +641,7 @@ html[data-theme="light"] #software .card-spec .interface-spec b{color:#125b92}
   <div class="delivery-help"><a id="volvoCemBundleLink" href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/complete">Already paid? Get your bundle</a><small>Use your PayPal transaction ID and purchase email. Do not pay twice.</small></div>
 </article>
 <article class="appcard product-card paid-card" id="fiat-bcm-v200-suite" data-platform="windows" data-family="eeprom" data-paid="true" data-search="fiat bcm v200 suite r5 fi3 70f3632 70f3633 vin editor m95128 8gmcc1 8gmcc2 ecu sync paypal" aria-labelledby="fiatBcmV200SuiteTitle">
-  <div class="card-label">WINDOWS · PAID</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · PAID</div><img src="assets/fiat-badge.svg" alt="Fiat logo" width="42" height="42" loading="lazy" class="brand-card-logo"></div>
   <h2 class="app-name" id="fiatBcmV200SuiteTitle">Fiat BCM V200 Suite R5</h2>
   <div class="card-spec">
     <p class="app-desc"><b>Does:</b> Supported Fiat FI3/70F3632/70F3633 V200 workflows, plus offline 8GMCC1/8GMCC2 M95128 VIN editing and Prepare ECU for Sync.</p>
@@ -627,7 +664,7 @@ html[data-theme="light"] #software .card-spec .interface-spec b{color:#125b92}
 <details class="product-details"><summary>Interface requirements &amp; delivery</summary><p>Designed for the Autel MaxiVCI V200 and selectable Windows J2534 PassThru drivers. V200 driver open/close was tested; full ECU reads and writes and other adapter models are not verified. Confirm compatibility before purchasing.</p><p>Keep your PayPal receipt. After-payment download redirect still needs a completed purchase test.</p><a href="km100-special-tools.html">View flasher details ↗</a></details>
 <a class="download-btn" href="https://www.paypal.com/ncp/payment/MPWUNM58GEEV8" target="_blank" rel="noopener noreferrer">PayPal · $25 ↗</a>
 </article>
-<article class="appcard product-card paid-card" data-platform="windows" data-family="flasher" data-paid="true" data-search="me7.1 me7.1.1 me7.5 ecu flasher windows pc vag paypal j2534 passthru k-line autel v200" aria-labelledby="me7Title">
+<article class="appcard product-card paid-card" id="me7-flasher" data-platform="windows" data-family="flasher" data-paid="true" data-search="me7.1 me7.1.1 me7.5 ecu flasher windows pc vag paypal j2534 passthru k-line autel v200" aria-labelledby="me7Title">
 <div class="card-label">WINDOWS · PAID</div>
 <h2 class="app-name" id="me7Title">ME7.1 / 7.1.1 / 7.5 Flasher</h2>
 <div class="card-spec"><p class="app-desc"><b>Does:</b> Bosch ME7.1 / 7.1.1 / 7.5 flashing</p><p class="app-desc interface-spec"><b>Interface:</b> J2534 PassThru · adapter compatibility unverified</p></div>
