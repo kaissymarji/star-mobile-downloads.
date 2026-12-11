@@ -25,6 +25,7 @@ iframe{display:block;background:#fff;width:100%;height:650px;min-height:450px;bo
 footer{padding:20px 0 40px;color:#89b1c6;font-size:12px;border-top:1px solid #244459}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.panel{padding:18px}.hero{padding-top:27px}.actions{flex-direction:column}.button{width:100%}}
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 25px}.paid-product{display:flex;flex-direction:column}.paid-product .sub{flex:1}.product-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.product-top .tag{margin:0}.price{color:#5bf8d3;font-size:19px;white-space:nowrap}.file-label{font-size:12px;color:#b7d3de;overflow-wrap:anywhere}.product-grid .actions{margin:14px 0 5px}@media(max-width:700px){.product-grid{grid-template-columns:1fr}.product-top{align-items:start}}
+[hidden]{display:none!important}button.button{border:0;cursor:pointer;font:inherit;font-weight:850}button.button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
@@ -50,6 +51,22 @@ footer{padding:20px 0 40px;color:#89b1c6;font-size:12px;border-top:1px solid #24
 <p class="small" role="status" aria-live="polite">⇩ <strong id="fiatAlarmDownloads">…</strong> <span id="fiatAlarmCountLabel">downloads</span></p>
 <p class="small">Counting downloads from November 14, 2026. Earlier direct-file downloads were not recorded.</p>
 </article>
+</section>
+<section id="v200AccountSignIn" class="panel" style="margin:22px 0" aria-labelledby="v200SignInTitle">
+<div class="eyebrow">SPECIAL TOOLS · V200 ACCOUNT</div>
+<h2 id="v200SignInTitle">Account-only tools</h2>
+<p class="sub">Sign in to your V200 account to view and download account-only software.</p>
+<div class="actions"><a class="button alt" href="community.html#account">Sign in to V200 account</a></div>
+<p id="v200SignInStatus" class="small" role="status" aria-live="polite"></p>
+</section>
+<section id="v200AccountTools" class="panel" style="margin:22px 0;border-color:#37b8a3" aria-labelledby="v200BundleTitle" hidden>
+<div class="eyebrow">SPECIAL TOOLS · V200 ACCOUNT</div>
+<h2 id="v200BundleTitle"></h2>
+<p id="v200BundleDescription" class="sub"></p>
+<p class="file-label">All-in-one ZIP · <code id="v200BundleFile"></code></p>
+<ul id="v200BundleNotes"></ul>
+<div class="actions"><button class="button" id="v200BundleDownload" type="button">Download ZIP</button></div>
+<p id="v200BundleStatus" class="small" role="status" aria-live="polite"></p>
 </section>
 <section aria-labelledby="newToolsTitle">
 <h2 id="newToolsTitle" style="margin:23px 0 6px">Available ECU Flashers</h2>
@@ -80,5 +97,8 @@ footer{padding:20px 0 40px;color:#89b1c6;font-size:12px;border-top:1px solid #24
 <footer>© 2026 Star Mobile Service · <a href="index.html">Home and free downloads</a></footer>
 </div>
 <script src="fiat-alarm-download.js?v=20261114" defer></script>
+<script src="community-config.js?v=20261106-stripe-worker" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" defer></script>
+<script src="v200-special-tools.js?v=20261210" defer></script>
 </body>
 </html>
