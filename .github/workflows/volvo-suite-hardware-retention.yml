@@ -1,0 +1,60 @@
+name: Volvo Suite hardware retention
+
+on:
+  schedule:
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  purge-unpaid-checkouts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RETENTION_ORIGIN: https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site
+      RETENTION_TOKEN: ${{ secrets.VOLVO_SUITE_RETENTION_TOKEN }}
+    steps:
+      - name: Run bounded retention pages
+        run: |
+          node --input-type=module <<'NODE'
+          const token = process.env.RETENTION_TOKEN;
+          if (!token || token.length < 32) {
+            console.error('::error::VOLVO_SUITE_RETENTION_TOKEN is missing');
+            process.exit(1);
+          }
+          const url = process.env.RETENTION_ORIGIN + '/suite/admin/hardware-retention';
+          let cursor = null;
+          const totals = {examined: 0, deleted: 0, kept_for_review: 0, provider_errors: 0};
+          for (let page = 0; page < 1000; page++) {
+            const reply = await fetch(url, {
+              method: 'POST',
+              headers: {authorization: 'Bearer ' + token, 'content-type': 'application/json'},
+              body: JSON.stringify(cursor ? {cursor} : {}),
+              signal: AbortSignal.timeout(60000)
+            });
+            if (!reply.ok) {
+              console.error(`::error::Retention endpoint returned HTTP ${reply.status}`);
+              process.exit(1);
+            }
+            const result = await reply.json();
+            for (const key of Object.keys(totals)) {
+              if (!Number.isSafeInteger(result[key]) || result[key] < 0) {
+                console.error('::error::Invalid retention response');
+                process.exit(1);
+              }
+              totals[key] += result[key];
+            }
+            cursor = result.next_cursor;
+            if (!cursor) {
+              console.log('Retention summary:', JSON.stringify(totals));
+              if (totals.provider_errors || totals.kept_for_review) {
+                console.error('::error::Some old orders need manual payment review; no uncertain record was deleted');
+                process.exit(1);
+              }
+              process.exit(0);
+            }
+          }
+          console.error('::error::Retention backlog exceeded 1000 pages');
+          process.exit(1);
+          NODE
