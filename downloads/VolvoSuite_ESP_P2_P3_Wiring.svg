@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563a6"/></marker></defs>
+<style>.heading{font:700 30px Arial,sans-serif;fill:#122638}.subtitle{font:16px Arial,sans-serif;fill:#506272}.title{font:700 20px Arial,sans-serif;fill:#122638}.row{font:16px Arial,sans-serif;fill:#23384a}.edge{font:700 15px Arial,sans-serif;paint-order:stroke;stroke:white;stroke-width:5px}.note{font:15px Arial,sans-serif;fill:#465768}</style>
+<rect width="1280" height="790" fill="#ffffff"/>
+<text x="36" y="48" class="heading">P2/P3 • ESP32-S3 bench wiring</text>
+<text x="36" y="76" class="subtitle">Bench prototype • one CAN board, FRAM and verified 500 kbit/s CEM pair</text>
+<rect x="36" y="108" width="330" height="120" rx="12" fill="#fff0cf" stroke="#30485f" stroke-width="2"/>
+<text x="52" y="138" class="title">Power sources</text>
+<text x="52" y="167" class="row">12–14 V → selected CEM</text>
+<text x="52" y="192" class="row">USB 5 V → ESP32-S3</text>
+<text x="52" y="217" class="row">Ground → all devices</text>
+<rect x="36" y="279" width="330" height="265" rx="12" fill="#e6f1ff" stroke="#30485f" stroke-width="2"/>
+<text x="52" y="309" class="title">ESP32-S3 DevKitC-1 N16R8</text>
+<text x="52" y="338" class="row">5V ← data USB-C cable</text>
+<text x="52" y="363" class="row">3V3 → CAN + FRAM VCC</text>
+<text x="52" y="388" class="row">GPIO4 TX / GPIO5 RX → CAN</text>
+<text x="52" y="413" class="row">GPIO8 SDA / GPIO9 SCL → FRAM</text>
+<text x="52" y="438" class="row">BOOT = onboard GPIO0</text>
+<text x="52" y="463" class="row">BLE/USB → Android app</text>
+<text x="52" y="488" class="row">USB serial = 115200</text>
+<rect x="457" y="111" width="322" height="164" rx="12" fill="#e3f5e8" stroke="#30485f" stroke-width="2"/>
+<text x="473" y="141" class="title">CAN transceiver</text>
+<text x="473" y="170" class="row">SN65HVD230, 3.3 V</text>
+<text x="473" y="195" class="row">TXD ← GPIO4; RXD → GPIO5</text>
+<text x="473" y="220" class="row">VCC ← 3V3; GND shared</text>
+<text x="473" y="245" class="row">CANH / CANL → bench pair</text>
+<rect x="457" y="352" width="322" height="190" rx="12" fill="#e9ebff" stroke="#30485f" stroke-width="2"/>
+<text x="473" y="382" class="title">32 KiB FRAM breakout</text>
+<text x="473" y="411" class="row">MB85RC256V, 3.3 V</text>
+<text x="473" y="436" class="row">SDA ↔ GPIO8; SCL ← GPIO9</text>
+<text x="473" y="461" class="row">A0/A1/A2 → GND (address 0x50)</text>
+<text x="473" y="486" class="row">WP → GND (write enabled)</text>
+<text x="473" y="511" class="row">GND shared with ESP and CEM</text>
+<rect x="887" y="153" width="348" height="352" rx="12" fill="#f2ebff" stroke="#30485f" stroke-width="2"/>
+<text x="903" y="183" class="title">Verified bench/OBD breakout</text>
+<text x="903" y="212" class="row">Pin 6  = CAN-H</text>
+<text x="903" y="237" class="row">Pin 14 = CAN-L</text>
+<text x="903" y="262" class="row">Pin 5  = signal GND</text>
+<text x="903" y="287" class="row">CEM gets fused 12–14 V</text>
+<text x="903" y="312" class="row">No 12 V to ESP GPIO/5V/3V3</text>
+<text x="903" y="337" class="row">Check exact CEM connector cavities</text>
+<path d="M201,228 L201,279" fill="none" stroke="#2563a6" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="201.0" y="245.5" text-anchor="middle" class="edge" fill="#2563a6">5 V</text>
+<path d="M366,374 L457,235" fill="none" stroke="#2563a6" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="411.5" y="296.5" text-anchor="middle" class="edge" fill="#2563a6">GPIO4 / GPIO5</text>
+<path d="M366,480 L457,480" fill="none" stroke="#2563a6" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="411.5" y="472.0" text-anchor="middle" class="edge" fill="#2563a6">GPIO8 / GPIO9</text>
+<path d="M779,211 L887,211" fill="none" stroke="#2563a6" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="833.0" y="203.0" text-anchor="middle" class="edge" fill="#2563a6">CAN pair</text>
+<line x1="36" y1="670" x2="1244" y2="670" stroke="#c7d2dc" stroke-width="2"/>
+<text x="36" y="690" class="note">Use USB power or the bench 5 V regulator through a switch. Do not tie two 5 V supplies together.</text>
+<text x="36" y="713" class="note">Power off the CEM before wiring or flashing. Confirm CEM connector cavities and CAN polarity.</text>
+<text x="36" y="736" class="note">P2: CEM-H 30786890 tested. P3: one Delphi bench CEM tested. GPIO48 RGB build.</text>
+</svg>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Volvo Suite preview: free Android and Windows installers, DIY ESP32-S3 kit, separate $5 monthly software subscription, and $500 assembled hardware pre-order.">
+  <title>Volvo Suite Preview | Star Mobile Service</title>
+  <style>
+    :root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#ecf9ff;background:#071522}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071522,#0d2638)}a{color:#75e5ff}
+    .wrap{width:min(1120px,calc(100% - 28px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:17px 0;border-bottom:1px solid #396073}.brand{font-weight:900;text-decoration:none;color:#fff}
+    h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:12px 0}h2{font-size:1.35rem;margin:0 0 9px}h3{font-size:1.05rem;margin:19px 0 7px}p{margin:0 0 13px}.hero{padding:34px 0 14px}.eyebrow{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#79eaf4;font-weight:800}.muted{color:#bad1df}.pill{display:inline-block;border:1px solid #7fa6b8;border-radius:99px;padding:2px 10px;color:#d8edfc;font-size:.75rem;font-weight:800}
+    .notice{border:1px solid #ad8749;border-radius:12px;background:#382912;color:#ffe9bd;padding:12px 15px;margin:13px 0}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin:18px 0}.card{border:1px solid #386b81;border-radius:16px;padding:20px;background:#102b3c;box-shadow:0 7px 24px #0004}.card p,.card li{color:#c9dfeb}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}.button,button{display:inline-block;text-align:center;font:inherit;font-weight:800;text-decoration:none;border:0;border-radius:9px;background:#52d8dd;color:#042b32;padding:10px 14px;cursor:pointer}.button.alt,button.alt{background:#244e64;color:#e6f7ff;border:1px solid #5ca6bc}button:disabled,.button.disabled{opacity:.58;cursor:not-allowed}.small{font-size:.82rem}.price{font-size:1.75rem;font-weight:900;color:#83f5da}.price small{font-size:.85rem;color:#c2e0e7}.support{width:100%;border-collapse:collapse;margin-top:10px}.support td,.support th{text-align:left;padding:8px;border-bottom:1px solid #31566a;vertical-align:top;font-size:.85rem}.support th{color:#a2ecf1}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid label{display:block;font-size:.8rem;font-weight:700;color:#d2e7ef}.form-grid input{display:block;width:100%;margin-top:4px;border:1px solid #7295a6;border-radius:7px;padding:9px;background:#f4fbff;color:#092231}.wide{grid-column:1/-1}.check{display:flex;gap:9px;align-items:flex-start;margin:12px 0;font-size:.85rem}.check input{margin-top:4px}.summary{border-left:3px solid #6ce3db;padding-left:12px}.status{min-height:1.5em;color:#ffdc91}.diagram{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:13px 0}.diagram span{display:block;border:1px solid #528da0;border-radius:8px;padding:8px;text-align:center;background:#082234;font-size:.75rem}.diagram b{color:#74e9ec}.footer{border-top:1px solid #31566a;margin-top:30px;padding:20px 0;color:#adc5d2;font-size:.8rem}@media(max-width:760px){.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="index.html">STAR MOBILE SERVICE</a><a href="index.html#software">All downloads</a></header>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Volvo software and DIY hardware</span> <span class="pill">Preview build</span>
+      <h1>Volvo Suite</h1>
+      <p class="muted">One Android app and one Windows launcher for the current P1, P2, and P3 tools. Choose the V200 or ESP32-S3 workflow inside the app. Compatibility depends on the exact CEM and interface.</p>
+      <div class="notice">The installers and DIY kit are free downloads. Software modules require a confirmed V200 account and a separate <strong>$5 USD/month PayPal subscription</strong>, billed automatically until cancelled. The assembled $500 hardware pre-order does <strong>not</strong> include software access.</div>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="downloads">
+        <h2>Free downloads</h2>
+        <p>Install the app or Windows launcher first. Sign in with your V200 account and subscribe before launching a hardware module. The Windows module executables are delivered privately after the subscription check; they are not inside the public installer.</p>
+        <div class="buttons"><a class="button" href="downloads/VolvoSuite_Android_Subscription_Preview_20261212_v2.apk" download>Android APK · free</a><a class="button" href="downloads/VolvoSuite_Windows_Free_Subscription_Preview_20261212_v2.zip" download>Windows launcher · free</a><a class="button alt" href="downloads/VolvoSuite_Android_Subscription_Preview_Source_20261212_v2.zip" download>Android source</a></div>
+        <p class="small"><a href="downloads/SHA256SUMS.txt">Verify download SHA-256 checksums</a>. GPL-covered module source and license notices accompany the recipient's module download. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
+        <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
+          <tr><td>P1 CEM reader</td><td>V200</td><td>Live EEPROM read on CEM hardware 8690720</td></tr>
+          <tr><td>P2 PIN finder</td><td>ESP32-S3</td><td>Bench tested on CEM-H 30786890; other parts unverified</td></tr>
+          <tr><td>P3 PIN finder</td><td>ESP32-S3 or V200</td><td>Bench tested on one Delphi P3 CEM; other variants unverified</td></tr>
+        </tbody></table>
+        <h3>Measured bench rates</h3>
+        <p class="small">On one tested P3 CEM, V200 Windows reached about 527 attempts/second with lookahead, compared with a 424/second single-step baseline. Android V200 over USB OTG was reported near 300/second. Earlier ESP P3 bench runs measured about 145/second in Safe mode and 242/second in Fast mode. P1 and P2 rates are unverified here. These are observations, not speed or completion-time guarantees.</p>
+      </section>
+
+      <aside class="card" id="diy">
+        <h2>Build your ESP interface</h2>
+        <p>The free DIY kit includes ESP32-S3 firmware, flashing instructions, the wiring diagram, and a 3D printable wire organizer.</p>
+        <div class="diagram" role="img" aria-label="ESP32-S3 connects to CAN transceiver and FRAM; CAN transceiver connects to the target through an OBD cable"><span>ESP32-S3<br>USB</span><b>→</b><span>CAN board<br>+ FRAM</span></div>
+        <p class="small">Use the exact pin diagram inside the ZIP before wiring power or CAN. P2 OBD pins 3/11 with the current single CAN transceiver have not been validated. The current firmware was validated on bench modules; in-car plug-and-play support is not established.</p>
+        <div class="buttons"><a class="button" href="downloads/VolvoSuite_ESP_DIY_Kit_20261212.zip" download>Download DIY kit · free</a><a class="button alt" href="downloads/VolvoSuite_ESP_P2_P3_Wiring.svg" target="_blank" rel="noopener">View wiring diagram</a></div>
+        <p class="small">SHA-256: <code>59DDF4B08D3955AD0B39A670B7422CCF642751ECC4A68A6A102258AA3A9A4F8C</code></p>
+      </aside>
+    </div>
+
+    <div class="grid">
+      <section class="card" id="subscribe">
+        <h2>Volvo Suite subscription</h2>
+        <p class="price">$5 <small>USD/month</small></p>
+        <p class="summary">PayPal charges $5 automatically each month until you cancel. Software access starts only after PayPal confirms the first payment. Cancel from this page while signed in, or in your PayPal automatic payments settings; access continues through the paid-through date when PayPal provides one. A failed or suspended payment pauses access.</p>
+        <p>First <a href="community.html#account">sign in to your confirmed V200 account</a>. Your PayPal email can differ; the checkout is linked to your V200 account by the server.</p>
+        <div class="buttons"><button id="subscribeButton" type="button" disabled>PayPal subscription checkout pending</button><button id="checkButton" class="alt" type="button">Check access</button><button id="cancelButton" class="alt" type="button" hidden>Cancel renewal</button></div>
+        <p class="status" id="subscriptionStatus" role="status" aria-live="polite">The monthly checkout opens after PayPal and private module delivery have been verified.</p>
+      </section>
+
+      <section class="card" id="hardware">
+        <h2>Assembled ESP interface pre-order</h2>
+        <p class="price">$500 <small>USD, full price · US shipping included</small></p>
+        <p>Includes an assembled ESP32-S3, CAN transceiver board, FRAM, printed enclosure, and OBD cable. <strong>V200 is not included.</strong> This hardware purchase does not include the $5/month Suite subscription.</p>
+        <p>Estimated shipment within one month of order. Nonrefundable except where required by law. If shipment is delayed beyond the promised time, we will seek your consent to the revised date or offer a prompt full refund as required by law. For pre-order support, contact <a href="mailto:Starmobileauto@gmail.com">Starmobileauto@gmail.com</a>.</p>
+        <form id="hardwareForm">
+          <div class="form-grid">
+            <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label>Phone for shipping label<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+            <label>Street address<input name="street" autocomplete="address-line1" required maxlength="120"></label>
+            <label>Apartment or suite<input name="street2" autocomplete="address-line2" maxlength="120"></label>
+            <label>City<input name="city" autocomplete="address-level2" required maxlength="80"></label>
+            <label>State<input name="state" autocomplete="address-level1" required minlength="2" maxlength="2" pattern="[A-Za-z]{2}"></label>
+            <label>ZIP code<input name="zip" autocomplete="postal-code" required pattern="[0-9]{5}(?:-[0-9]{4})?"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="terms" required><span>I understand this is a $500 full-price US pre-order, the estimated shipping time and delayed-shipment/refund process, and that the separate $5/month software subscription is not included.</span></label>
+          <button type="submit" id="hardwareButton" disabled>Pay $500 with PayPal · checkout pending</button>
+          <p class="status" id="hardwareStatus" role="status" aria-live="polite">Pre-order checkout will open after the payment and shipping flow is verified.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">© Star Mobile Service · Preview compatibility is limited to the CEM variants listed above. Use only with vehicles and modules you are authorized to service.</footer>
+</div>
+<script src="community-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" integrity="sha384-1vZzpMA9zM/FgZ3vytg792eb58Gol6aHJqfvVZhI38dh7+a24GB0t8PlzGQNk4Uj" crossorigin="anonymous"></script>
+<script>
+(() => {
+  const origin='https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site';
+  const config=window.V200_COMMUNITY_CONFIG;
+  if (!window.supabase?.createClient || !config?.supabaseUrl || !config?.supabasePublishableKey) return;
+  const client=window.supabase.createClient(config.supabaseUrl,config.supabasePublishableKey,
+    {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  const status=document.getElementById('subscriptionStatus');
+  const subscribe=document.getElementById('subscribeButton');
+  const cancel=document.getElementById('cancelButton');
+  fetch(origin+'/suite/api/status',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+    if(data.subscription_checkout_open){subscribe.disabled=false;subscribe.textContent='Subscribe with PayPal';
+      status.textContent='Sign in to your V200 account to start the $5/month subscription.';}
+  }).catch(()=>{});
+  async function token(){const {data}=await client.auth.getSession();return data.session?.access_token||null;}
+  async function api(path,method='GET'){
+    const access=await token();
+    if(!access)throw Error('Sign in to your V200 account first.');
+    const r=await fetch(origin+path,{method,headers:{authorization:'Bearer '+access},cache:'no-store'});
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok)throw Error(data.error||'Subscription service unavailable.');
+    return data;
+  }
+  document.getElementById('checkButton').addEventListener('click',async()=>{
+    status.textContent='Checking PayPal subscription…';
+    try{const data=await api('/suite/api/entitlement');
+      status.textContent=data.active?`Suite active through ${new Date(data.period_end).toLocaleDateString()}.`:
+        'No active Suite subscription is linked to this V200 account.';
+      cancel.hidden=!data.active;
+    }catch(e){status.textContent=e.message;cancel.hidden=true;}
+  });
+  subscribe.addEventListener('click',async()=>{
+    subscribe.disabled=true;status.textContent='Opening PayPal subscription checkout…';
+    try{const data=await api('/suite/api/subscription','POST');location.assign(data.approval_url);}
+    catch(e){status.textContent=e.message;subscribe.disabled=false;}
+  });
+  cancel.addEventListener('click',async()=>{
+    if(!confirm('Cancel future Volvo Suite renewals? Paid-through access remains available.'))return;
+    cancel.disabled=true;status.textContent='Cancelling at PayPal…';
+    try{const data=await api('/suite/api/cancel','POST');status.textContent=`Renewal cancelled. Paid-through date: ${new Date(data.period_end).toLocaleDateString()}.`;cancel.hidden=true;}
+    catch(e){status.textContent=e.message;cancel.disabled=false;}
+  });
+})();
+(() => {
+  const origin='https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site';
+  const form=document.getElementById('hardwareForm');
+  const button=document.getElementById('hardwareButton');
+  const status=document.getElementById('hardwareStatus');
+  fetch(origin+'/suite/api/hardware-status',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+    if(data.checkout_open){button.disabled=false;button.textContent='Pay $500 with PayPal';
+      status.textContent='US shipping included. Payment and shipping information are verified before your pre-order is recorded.';}
+  }).catch(()=>{});
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(button.disabled)return;
+    button.disabled=true;status.textContent='Opening secure PayPal checkout…';
+    const fields=Object.fromEntries(new FormData(form).entries());
+    fields.terms=fields.terms==='on';
+    try{
+      const r=await fetch(origin+'/suite/api/hardware-checkout',{
+        method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(fields),cache:'no-store'});
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok)throw Error(data.error||'Pre-order checkout is unavailable.');
+      location.assign(data.approval_url);
+    }catch(e){status.textContent=e.message;button.disabled=false;}
+  });
+})();
+</script>
+</body>
+</html>
