@@ -135,6 +135,8 @@
   const form=document.getElementById('hardwareForm');
   const button=document.getElementById('hardwareButton');
   const status=document.getElementById('hardwareStatus');
+  let checkoutKey=null;
+  form.addEventListener('input',()=>{checkoutKey=null;});
   fetch(origin+'/suite/api/hardware-status',{cache:'no-store'}).then(r=>r.json()).then(data=>{
     if(data.checkout_open){button.disabled=false;button.textContent='Pay $500 with PayPal';
       status.textContent='US shipping included. Payment and shipping information are verified before your pre-order is recorded.';}
@@ -146,9 +148,12 @@
     const fields=Object.fromEntries(new FormData(form).entries());
     fields.terms=fields.terms==='on';
     try{
+      checkoutKey ||= crypto.randomUUID();
       const r=await fetch(origin+'/suite/api/hardware-checkout',{
-        method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(fields),cache:'no-store'});
+        method:'POST',headers:{'content-type':'application/json','idempotency-key':checkoutKey},
+        body:JSON.stringify(fields),cache:'no-store'});
       const data=await r.json().catch(()=>({}));
+      if(r.status===409)checkoutKey=null;
       if(!r.ok)throw Error(data.error||'Pre-order checkout is unavailable.');
       location.assign(data.approval_url);
     }catch(e){status.textContent=e.message;button.disabled=false;}
