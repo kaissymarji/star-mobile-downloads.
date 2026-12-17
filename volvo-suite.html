@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Volvo Suite preview: free Windows executable, separate $5 monthly software subscription, and $500 assembled hardware pre-order.">
-  <title>Volvo Suite Preview | Star Mobile Service</title>
+  <meta name="description" content="Volvo Suite P1/P2/P3 for Windows: ESP32-S3 and V200 CEM workflows, free launcher download, and subscribed tools.">
+  <title>Volvo Suite P1/P2/P3 | Star Mobile Service</title>
   <style>
     :root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#ecf9ff;background:#071522}
     *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071522,#0d2638)}a{color:#75e5ff}
@@ -18,24 +18,24 @@
   <header class="top"><a class="brand" href="index.html">STAR MOBILE SERVICE</a><a href="index.html#software">All downloads</a></header>
   <main>
     <section class="hero">
-      <span class="eyebrow">Volvo software and hardware</span> <span class="pill">Preview build</span>
-      <h1>Volvo Suite</h1>
+      <span class="eyebrow">Volvo software and hardware</span> <span class="pill">P1 · P2 · P3</span>
+      <h1>Volvo Suite P1 / P2 / P3</h1>
       <p class="muted">Windows launcher for the current P1, P2, and P3 tools. Choose the V200 or ESP32-S3 workflow inside the app. Compatibility depends on the exact CEM and interface.</p>
       <div class="notice">The Windows executable is the free public download. Software modules require a confirmed V200 account and a separate <strong>$5 USD/month PayPal subscription</strong>, billed automatically until cancelled. The assembled $500 hardware pre-order does <strong>not</strong> include software access.</div>
     </section>
 
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
-        <h2>Windows download</h2>
-        <p>Run the Windows launcher first. Sign in with your V200 account and subscribe before launching a hardware module. The Windows module executables are delivered privately after the subscription check; they are not inside the public installer.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.2/VolvoSuite_v60_2_20261217.exe">Windows v60.2 launcher · free</a></div><p class="small">The ESP firmware image is supplied separately in a verified v60.1 package; it is not included in the public EXE.</p>
+        <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
+        <p>The Windows app has P1, P2, and P3 tabs for their ESP32-S3 and V200 workflows. Sign in with your V200 account and subscribe before launching a hardware module. Those module executables are delivered privately after the subscription check; they are not inside the public download.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.2/VolvoSuite_v60_2_20261217.exe">Download Volvo Suite P1/P2/P3 · v60.2</a></div><p class="small">The ESP firmware image is supplied separately in a verified v60.1 package; it is not included in the public EXE.</p>
         <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60.2 release.</p>
         <p class="small">Windows launcher v60.2 embeds the corrected ESP flasher. Select an extracted verified firmware package in Flash / Update ESP32; the dialog can locate one in Pictures or Downloads. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the existing subscription check.</p>
         <p class="small">GPL-covered module source and license notices accompany the recipient's module download. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
-          <tr><td>P1 CEM reader</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The ESP firmware recovered a PIN on one 31327215 bench CEM; other modules and in-car operation require their own validation. Direct Android V200 live reading remains unverified on a phone.</td></tr>
-          <tr><td>P2 PIN finder</td><td>ESP32-S3</td><td>Bounded Start/Stop checks passed on CEM-L 30728542 and CEM-H 30786890. Full P2 PIN recovery on this firmware is not yet verified.</td></tr>
-          <tr><td>P3 PIN finder</td><td>ESP32-S3 or V200</td><td>Bench tested on one Delphi P3 CEM; other variants unverified</td></tr>
+          <tr><td>P1 CEM tools</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The ESP firmware recovered a PIN on one 31327215 bench CEM; other modules and in-car operation require their own validation. Direct Android V200 live reading remains unverified on a phone.</td></tr>
+          <tr><td>P2 CEM tools</td><td>ESP32-S3</td><td>Bounded Start/Stop checks passed on CEM-L 30728542 and CEM-H 30786890. Full P2 PIN recovery on this firmware is not yet verified.</td></tr>
+          <tr><td>P3 CEM tools</td><td>ESP32-S3 or V200</td><td>Bench tested on one Delphi P3 CEM; other variants unverified</td></tr>
         </tbody></table>
         <h3>Measured bench rates</h3>
         <p class="small">On one tested P3 CEM, V200 Windows reached about 527 attempts/second with lookahead, compared with a 424/second single-step baseline. Android V200 over USB OTG was reported near 300/second. Earlier ESP P3 bench runs measured about 145/second in Safe mode and 242/second in Fast mode. P1 and P2 rates are unverified here. These are observations, not speed or completion-time guarantees.</p>
@@ -77,7 +77,7 @@
       </section>
     </div>
   </main>
-  <footer class="footer">© Star Mobile Service · Preview compatibility is limited to the CEM variants listed above. Use only with vehicles and modules you are authorized to service.</footer>
+  <footer class="footer">© Star Mobile Service · Compatibility depends on the CEM and interface. Use only with vehicles and modules you are authorized to service.</footer>
 </div>
 <script src="community-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" integrity="sha384-1vZzpMA9zM/FgZ3vytg792eb58Gol6aHJqfvVZhI38dh7+a24GB0t8PlzGQNk4Uj" crossorigin="anonymous"></script>
