@@ -28,11 +28,11 @@
       <section class="card" id="downloads">
         <h2>Free downloads</h2>
         <p>Install the app or Windows launcher first. Sign in with your V200 account and subscribe before launching a hardware module. The Windows module executables are delivered privately after the subscription check; they are not inside the public installer.</p>
-        <div class="buttons"><a class="button" href="downloads/VolvoSuite_Android_Subscription_Preview_20261212_v2.apk" download>Android APK · free</a><a class="button" href="downloads/VolvoSuite_Windows_Free_Subscription_Preview_20261212_v5.zip" download>Windows launcher · free</a></div>
-        <p class="small">Windows launcher v5 fixes V200 sign-in and the account checker installation error. If an older launcher fails to sign in or reports access denied, download and extract this ZIP again.</p>
+        <div class="buttons"><a class="button" href="downloads/VolvoSuite_Android_Subscription_Preview_20261212_v2.apk" download>Android APK · free</a><a class="button" href="downloads/VolvoSuite_v60_20261217.exe" download>Windows v60 launcher · free</a></div>
+        <p class="small">Windows launcher v60 is a free EXE. Save it in a writable folder and run it. Hardware tool modules are installed separately after the existing subscription check.</p>
         <p class="small"><a href="downloads/SHA256SUMS.txt">Verify download SHA-256 checksums</a>. GPL-covered module source and license notices accompany the recipient's module download. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
-          <tr><td>P1 CEM reader</td><td>V200</td><td>Windows bench: 3 KB of one 8690720 EEPROM read live. The 4 KB export fills the unread first 1 KB with FF. Android saved-dump PIN decoding accepts only the tested 8690720/1K79X right-MCU FLASH routine; other layouts are rejected. Direct Android V200 live reading remains unverified on a phone.</td></tr>
+          <tr><td>P1 CEM reader</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The free ESP firmware recovered a PIN on one 31327215 bench CEM; other modules and in-car operation require their own validation. Direct Android V200 live reading remains unverified on a phone.</td></tr>
           <tr><td>P2 PIN finder</td><td>ESP32-S3</td><td>Bench tested on CEM-H 30786890; other parts unverified</td></tr>
           <tr><td>P3 PIN finder</td><td>ESP32-S3 or V200</td><td>Bench tested on one Delphi P3 CEM; other variants unverified</td></tr>
         </tbody></table>
@@ -45,8 +45,8 @@
         <p>The free DIY kit includes ESP32-S3 firmware, flashing instructions, the wiring diagram, and a 3D printable wire organizer.</p>
         <a class="wiring-preview" href="downloads/VolvoSuite_ESP_P2_P3_Wiring.svg" target="_blank" rel="noopener" aria-label="Open full P2 and P3 ESP32-S3 bench wiring diagram"><img src="downloads/VolvoSuite_ESP_P2_P3_Wiring.svg" alt="Preview of P2 and P3 ESP32-S3 bench wiring for power, CAN board, FRAM, and CEM" loading="lazy"></a>
         <p class="small">Use the exact pin diagram inside the ZIP before wiring power or CAN. P2 OBD pins 3/11 with the current single CAN transceiver have not been validated. The current firmware was validated on bench modules; in-car plug-and-play support is not established. Once flashed, the DIY firmware runs on its own; the subscription gates app and module delivery, not firmware already on the ESP.</p>
-        <div class="buttons"><a class="button" href="downloads/VolvoSuite_ESP_DIY_Kit_20261212.zip" download>Download DIY kit · free</a><a class="button alt" href="downloads/VolvoSuite_ESP_P2_P3_Wiring.svg" target="_blank" rel="noopener">View wiring diagram</a></div>
-        <p class="small">SHA-256: <code>59DDF4B08D3955AD0B39A670B7422CCF642751ECC4A68A6A102258AA3A9A4F8C</code></p>
+        <div class="buttons"><a class="button" href="downloads/VolvoSuite_ESP_DIY_Kit_20261212.zip" download>Download DIY kit · free</a><a class="button" href="downloads/ESP32S3_P1P2P3_v58_APP_ONLY_0x10000.bin" download>ESP app-only firmware · free</a><a class="button alt" href="downloads/ESP32S3_P1P2P3_v58_GPL_Source_20261217.zip" download>Firmware source (GPL) · free</a><a class="button alt" href="downloads/VolvoSuite_ESP_P2_P3_Wiring.svg" target="_blank" rel="noopener">View wiring diagram</a></div>
+        <p class="small">The firmware file is app-only for ESP32-S3 address <code>0x10000</code>; use the flashing guide and preserve device data. Its matching GPL source is available above. <a href="downloads/SHA256SUMS.txt">Verify SHA-256 checksums</a>.</p>
       </aside>
     </div>
 
