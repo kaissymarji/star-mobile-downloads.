@@ -28,13 +28,13 @@
       <section class="card" id="downloads">
         <h2>Windows download</h2>
         <p>Run the Windows launcher first. Sign in with your V200 account and subscribe before launching a hardware module. The Windows module executables are delivered privately after the subscription check; they are not inside the public installer.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60/VolvoSuite_v60_20261217.exe">Windows v60 launcher · free</a></div>
-        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60 release.</p>
-        <p class="small">Windows launcher v60 is a free EXE. Save it in a writable folder and run it. Hardware tool modules are installed separately after the existing subscription check.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.1/VolvoSuite_v60_1_20261217.exe">Windows v60.1 launcher · free</a><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.1/ESP32S3_P1P2P3_v60_1_P2_Identity_Worker_Fix_APP_ONLY_0x10000.bin">ESP32-S3 app-only firmware</a></div><p class="small">The ESP image updates only the app partition at 0x10000; use the Suite's installed flashing workflow to preserve NVS.</p>
+        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60.1 release.</p>
+        <p class="small">Windows launcher v60.1 is a free EXE. Save it in a writable folder and run it. Hardware tool modules are installed separately after the existing subscription check.</p>
         <p class="small">GPL-covered module source and license notices accompany the recipient's module download. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
           <tr><td>P1 CEM reader</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The ESP firmware recovered a PIN on one 31327215 bench CEM; other modules and in-car operation require their own validation. Direct Android V200 live reading remains unverified on a phone.</td></tr>
-          <tr><td>P2 PIN finder</td><td>ESP32-S3</td><td>Bench tested on CEM-H 30786890; other parts unverified</td></tr>
+          <tr><td>P2 PIN finder</td><td>ESP32-S3</td><td>Bounded Start/Stop checks passed on CEM-L 30728542 and CEM-H 30786890. Full P2 PIN recovery on this firmware is not yet verified.</td></tr>
           <tr><td>P3 PIN finder</td><td>ESP32-S3 or V200</td><td>Bench tested on one Delphi P3 CEM; other variants unverified</td></tr>
         </tbody></table>
         <h3>Measured bench rates</h3>
@@ -84,9 +84,9 @@
 <script>
 (() => {
   const output=document.getElementById('volvoSuiteDownloads');
-  fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
+  fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60.1',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('GitHub count unavailable');return response.json();})
-    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_20261217.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
+    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_1_20261217.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
     .catch(()=>{output.textContent='Unavailable';});
 })();
 (() => {
