@@ -28,7 +28,8 @@
       <section class="card" id="downloads">
         <h2>Free downloads</h2>
         <p>Install the app or Windows launcher first. Sign in with your V200 account and subscribe before launching a hardware module. The Windows module executables are delivered privately after the subscription check; they are not inside the public installer.</p>
-        <div class="buttons"><a class="button" href="downloads/VolvoSuite_Android_Subscription_Preview_20261212_v2.apk" download>Android APK · free</a><a class="button" href="downloads/VolvoSuite_v60_20261217.exe" download>Windows v60 launcher · free</a></div>
+        <div class="buttons"><a class="button" href="downloads/VolvoSuite_Android_Subscription_Preview_20261212_v2.apk" download>Android APK · free</a><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60/VolvoSuite_v60_20261217.exe">Windows v60 launcher · free</a></div>
+        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60 release.</p>
         <p class="small">Windows launcher v60 is a free EXE. Save it in a writable folder and run it. Hardware tool modules are installed separately after the existing subscription check.</p>
         <p class="small"><a href="downloads/SHA256SUMS.txt">Verify download SHA-256 checksums</a>. GPL-covered module source and license notices accompany the recipient's module download. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
@@ -89,6 +90,13 @@
 <script src="community-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" integrity="sha384-1vZzpMA9zM/FgZ3vytg792eb58Gol6aHJqfvVZhI38dh7+a24GB0t8PlzGQNk4Uj" crossorigin="anonymous"></script>
 <script>
+(() => {
+  const output=document.getElementById('volvoSuiteDownloads');
+  fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
+    .then(response=>{if(!response.ok)throw new Error('GitHub count unavailable');return response.json();})
+    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_20261217.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
+    .catch(()=>{output.textContent='Unavailable';});
+})();
 (() => {
   const origin='https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site';
   const config=window.V200_COMMUNITY_CONFIG;
