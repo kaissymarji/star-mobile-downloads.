@@ -28,9 +28,9 @@
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
         <p>The Windows app has P1, P2, and P3 tabs for their ESP32-S3 and V200 workflows. Sign in with your V200 account and subscribe before launching a hardware module. Those module executables are delivered privately after the subscription check; they are not inside the public download.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.2/VolvoSuite_v60_2_20261217.exe">Download Volvo Suite P1/P2/P3 · v60.2</a></div><p class="small">The ESP firmware image is supplied separately in a verified v60.1 package; it is not included in the public EXE.</p>
-        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60.2 release.</p>
-        <p class="small">Windows launcher v60.2 embeds the corrected ESP flasher. Select an extracted verified firmware package in Flash / Update ESP32; the dialog can locate one in Pictures or Downloads. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the existing subscription check.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.8/VolvoSuite_v60_8_20261217.exe">Download Volvo Suite P1/P2/P3 · v60.8</a></div><p class="small">The ESP firmware image is supplied separately in a verified v60.1 package; it is not included in the public EXE.</p>
+        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60.8 release.</p>
+        <p class="small">Windows launcher v60.8 embeds the corrected ESP flasher. Select an extracted verified firmware package in Flash / Update ESP32; the dialog can locate one in Pictures or Downloads. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the existing subscription check.</p>
         <p class="small">GPL-covered module source and license notices accompany the recipient's module download. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
           <tr><td>P1 CEM tools</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The ESP firmware recovered a PIN on one 31327215 bench CEM; other modules and in-car operation require their own validation. Direct Android V200 live reading remains unverified on a phone.</td></tr>
@@ -84,9 +84,9 @@
 <script>
 (() => {
   const output=document.getElementById('volvoSuiteDownloads');
-  fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60.2',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
+  fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60.8',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('GitHub count unavailable');return response.json();})
-    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_2_20261217.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
+    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_8_20261217.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
     .catch(()=>{output.textContent='Unavailable';});
 })();
 (() => {
