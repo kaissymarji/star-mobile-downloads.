@@ -1,0 +1,46 @@
+name: Publish VolvoSuite v60.8 launcher
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-volvosuite-v60-8.yml'
+      - 'release-staging/VolvoSuite_v60_8_20261217.exe'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'kaissymarji/star-mobile-downloads.' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out public download repository
+        uses: actions/checkout@v4
+      - name: Verify exact VolvoSuite launcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s release-staging/VolvoSuite_v60_8_20261217.exe
+          echo '8682b72bf4e4518f8e4266ef0db9c3225804d67c87989cf39df49f0b5db31d95  release-staging/VolvoSuite_v60_8_20261217.exe' | sha256sum -c -
+      - name: Publish counted GitHub release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG='volvosuite-v60.8'
+          EXE='release-staging/VolvoSuite_v60_8_20261217.exe'
+          ASSET='VolvoSuite_v60_8_20261217.exe'
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release already exists; verifying the expected asset is present.'
+            gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq "$ASSET"
+          else
+            gh release create "$TAG" "$EXE#$ASSET" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target main \
+              --title 'Volvo Suite P1 / P2 / P3 v60.8' \
+              --notes 'Verified Windows launcher. Existing subscription behavior is unchanged. Adds EEPROM/flash progress with percentages, a verified paged hex viewer, Save As, and a manual Xhorse upload handoff.'
+          fi
