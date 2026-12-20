@@ -119,6 +119,6 @@ $entries = @($suiteAsset, $sourceAsset) | ForEach-Object {
     $name = [IO.Path]::GetFileName($_)
     $hash + '  ' + $name
 }
-[IO.File]::WriteAllLines($hashes, $entries, [Text.Encoding]::ASCII)
+[IO.File]::WriteAllText($hashes, (($entries -join "`n") + "`n"), [Text.Encoding]::ASCII)
 Write-Output ('Clean release assets: ' + $dist)
 Get-Content -LiteralPath $hashes
