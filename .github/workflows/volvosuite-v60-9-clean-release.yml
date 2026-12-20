@@ -19,14 +19,22 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - name: Build from source and run offline checks
         shell: powershell
+        working-directory: ${{ runner.temp }}
         run: |
           $ErrorActionPreference = 'Stop'
-          & .\release\volvosuite-v60.9\build-release.ps1
+          # actions/checkout cannot use a Windows workspace when the repository
+          # name ends with a period. Clone into a stable directory instead.
+          $checkout = Join-Path $env:RUNNER_TEMP 'volvosuite-source'
+          $remote = 'https://github.com/' + $env:GITHUB_REPOSITORY + '.git'
+          git clone --depth 1 --branch $env:GITHUB_REF_NAME $remote $checkout
+          if ($LASTEXITCODE -ne 0) { throw 'Source clone failed.' }
+          $actual = (git -C $checkout rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $actual -ne $env:GITHUB_SHA) {
+            throw 'Source commit did not match the workflow event.'
+          }
+          & (Join-Path $checkout 'release\volvosuite-v60.9\build-release.ps1')
           if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Retain verified assets for tag publishing
         if: github.ref == 'refs/tags/volvosuite-v60.9'
