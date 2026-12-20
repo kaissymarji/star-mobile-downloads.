@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Volvo Suite P1/P2/P3 for Windows: ESP32-S3 and V200 CEM workflows, free launcher download, and subscribed tools.">
+  <meta name="description" content="Volvo Suite P1/P2/P3 for Windows: ESP32-S3 and V200 CEM workflows, free launcher download, and a one-time 72-hour access pass.">
   <title>Volvo Suite P1/P2/P3 | Star Mobile Service</title>
   <style>
     :root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#ecf9ff;background:#071522}
@@ -22,14 +22,14 @@
       <span class="eyebrow">Volvo software and hardware</span> <span class="pill">P1 · P2 · P3</span>
       <h1>Volvo Suite P1 / P2 / P3</h1>
       <p class="muted">Windows launcher for the current P1, P2, and P3 tools. Choose the V200 or ESP32-S3 workflow inside the app. Compatibility depends on the exact CEM and interface.</p>
-      <div class="notice">The Windows executable is the free public download. Software modules require a confirmed V200 account and a separate <strong>$5 USD/month PayPal subscription</strong>, billed automatically until cancelled. The assembled $500 hardware pre-order does <strong>not</strong> include software access.</div>
+      <div class="notice">The Windows executable is a free public download. Software modules require a confirmed V200 account and a separate <strong>$50 USD one-time pass for 72 hours</strong>, with unlimited VINs during the pass. The assembled $500 hardware pre-order does <strong>not</strong> include software access.</div>
     </section>
 
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
-        <p>The Windows app has P1, P2, and P3 tabs for their ESP32-S3 and V200 workflows. Sign in with your V200 account and subscribe before launching a hardware module. Those module executables are delivered privately after the subscription check; they are not inside the public download.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.8/VolvoSuite_v60_8_20261217.exe">Download Volvo Suite P1/P2/P3 · v60.8</a></div>
+        <p>The Windows app has P1, P2, and P3 tabs for their ESP32-S3 and V200 workflows. Sign in with your V200 account and buy a pass before launching a hardware module. Those module executables are delivered privately after the access check; they are not inside the public download.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9/VolvoSuite_v60_9_20261220.exe">Download Volvo Suite P1/P2/P3 · v60.9</a></div>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
           <p>Use the hardware-only kit to prepare your own bench electronics and print a matching tray and removable cover. The ZIP contains the parts list, illustrated assembly guide, board diagrams and six ready-to-print STL files. Software and supported updates are separate.</p>
@@ -67,8 +67,8 @@
           <h3>Windows installation</h3>
           <p>Download the official Windows executable above, open Volvo Suite, and sign in with your V200 account. Review platform compatibility below. Contact official support for revision-specific software updates.</p>
         </div>
-        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60.8 release.</p>
-        <p class="small">Windows launcher v60.8 embeds the corrected ESP flasher. Select an extracted verified firmware package in Flash / Update ESP32; the dialog can locate one in Pictures or Downloads. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the existing subscription check.</p>
+        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60.9 release.</p>
+        <p class="small">Windows launcher v60.9 embeds the corrected ESP flasher. Select an extracted verified firmware package in Flash / Update ESP32; the dialog can locate one in Pictures or Downloads. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the access check.</p>
         <p class="small">GPL-covered module source and license notices accompany the recipient's module download. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
           <tr><td>P1 CEM tools</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The ESP firmware recovered a PIN on one 31327215 bench CEM; other modules and in-car operation require their own validation. Direct Android V200 live reading remains unverified on a phone.</td></tr>
@@ -83,18 +83,18 @@
 
     <div class="grid">
       <section class="card" id="subscribe">
-        <h2>Volvo Suite subscription</h2>
-        <p class="price">$5 <small>USD/month</small></p>
-        <p class="summary">PayPal charges $5 automatically each month until you cancel. Software access starts only after PayPal confirms the first payment. Cancel from this page while signed in, or in your PayPal automatic payments settings; access continues through the paid-through date when PayPal provides one. A failed or suspended payment pauses access.</p>
+        <h2>Volvo Suite 72-hour pass</h2>
+        <p class="price">$50 <small>USD, one time · 72 hours</small></p>
+        <p class="summary">One PayPal payment gives your V200 account 72 hours of access across unlimited VINs, starting after payment is verified. The pass does not renew automatically. Existing subscribers retain access through their paid-through date.</p>
         <p>First <a href="community.html#account">sign in to your confirmed V200 account</a>. Your PayPal email can differ; the checkout is linked to your V200 account by the server.</p>
-        <div class="buttons"><button id="subscribeButton" type="button" disabled>PayPal subscription checkout pending</button><button id="checkButton" class="alt" type="button">Check access</button><button id="cancelButton" class="alt" type="button" hidden>Cancel renewal</button></div>
-        <p class="status" id="subscriptionStatus" role="status" aria-live="polite">The monthly checkout opens after PayPal and private module delivery have been verified.</p>
+        <div class="buttons"><button id="subscribeButton" type="button" disabled>PayPal pass checkout pending</button><button id="checkButton" class="alt" type="button">Check access</button><button id="cancelButton" class="alt" type="button" hidden>Cancel legacy renewal</button></div>
+        <p class="status" id="subscriptionStatus" role="status" aria-live="polite">Pass checkout opens when payment and private module delivery are available.</p>
       </section>
 
       <section class="card" id="hardware">
         <h2>Assembled ESP interface pre-order</h2>
         <p class="price">$500 <small>USD, full price · US shipping included</small></p>
-        <p>Includes an assembled ESP32-S3, CAN transceiver board, FRAM, printed enclosure, and OBD cable. <strong>V200 is not included.</strong> This hardware purchase does not include the $5/month Suite subscription.</p>
+        <p>Includes an assembled ESP32-S3, CAN transceiver board, FRAM, printed enclosure, and OBD cable. <strong>V200 is not included.</strong> This hardware purchase does not include a Volvo Suite software pass.</p>
         <p>Estimated shipment within one month of order. Nonrefundable except where required by law. If shipment is delayed beyond the promised time, we will seek your consent to the revised date or offer a prompt full refund as required by law. For pre-order support, contact <a href="mailto:Starmobileauto@gmail.com">Starmobileauto@gmail.com</a>.</p>
         <p class="small">Shipping and contact details are used to process your order, create a shipping label, and send order updates. Paid order records are kept for fulfillment and accounting. Contact <a href="mailto:Starmobileauto@gmail.com">Starmobileauto@gmail.com</a> to request access to or deletion of your details, subject to records we must retain.</p>
         <form id="hardwareForm">
@@ -108,7 +108,7 @@
             <label>State<input name="state" autocomplete="address-level1" required minlength="2" maxlength="2" pattern="[A-Za-z]{2}"></label>
             <label>ZIP code<input name="zip" autocomplete="postal-code" required pattern="[0-9]{5}(?:-[0-9]{4})?"></label>
           </div>
-          <label class="check"><input type="checkbox" name="terms" required><span>I understand this is a $500 full-price US pre-order, the estimated shipping time and delayed-shipment/refund process, and that the separate $5/month software subscription is not included.</span></label>
+          <label class="check"><input type="checkbox" name="terms" required><span>I understand this is a $500 full-price US pre-order, the estimated shipping time and delayed-shipment/refund process, and that the separate Volvo Suite software pass is not included.</span></label>
           <button type="submit" id="hardwareButton" disabled>Pay $500 with PayPal · checkout pending</button>
           <p class="status" id="hardwareStatus" role="status" aria-live="polite">Pre-order checkout will open after the payment and shipping flow is verified.</p>
         </form>
@@ -122,9 +122,9 @@
 <script>
 (() => {
   const output=document.getElementById('volvoSuiteDownloads');
-  fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60.8',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
+  fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60.9',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('GitHub count unavailable');return response.json();})
-    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_8_20261217.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
+    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_9_20261220.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
     .catch(()=>{output.textContent='Unavailable';});
 })();
 (() => {
@@ -136,36 +136,45 @@
   const status=document.getElementById('subscriptionStatus');
   const subscribe=document.getElementById('subscribeButton');
   const cancel=document.getElementById('cancelButton');
+  let checkoutKey=null;
   fetch(origin+'/suite/api/status',{cache:'no-store'}).then(r=>r.json()).then(data=>{
-    if(data.subscription_checkout_open){subscribe.disabled=false;subscribe.textContent='Subscribe with PayPal';
-      status.textContent='Sign in to your V200 account to start the $5/month subscription.';}
+    if(data.subscription_checkout_open && data.price_usd==='50.00' &&
+       Number(data.duration_hours)===72 && data.auto_renews===false){
+      subscribe.disabled=false;subscribe.textContent='Buy 72-hour pass with PayPal';
+      status.textContent='Sign in to your V200 account to buy the one-time $50 pass.';
+    }
   }).catch(()=>{});
   async function token(){const {data}=await client.auth.getSession();return data.session?.access_token||null;}
-  async function api(path,method='GET'){
+  async function api(path,method='GET',idempotencyKey=null){
     const access=await token();
     if(!access)throw Error('Sign in to your V200 account first.');
-    const r=await fetch(origin+path,{method,headers:{authorization:'Bearer '+access},cache:'no-store'});
+    const headers={authorization:'Bearer '+access};
+    if(idempotencyKey)headers['Idempotency-Key']=idempotencyKey;
+    const r=await fetch(origin+path,{method,headers,cache:'no-store'});
     const data=await r.json().catch(()=>({}));
-    if(!r.ok)throw Error(data.error||'Subscription service unavailable.');
+    if(!r.ok){if(r.status===409)checkoutKey=null;
+      throw Error(data.error||'Pass service unavailable.');}
     return data;
   }
   document.getElementById('checkButton').addEventListener('click',async()=>{
-    status.textContent='Checking PayPal subscription…';
+    status.textContent='Checking Volvo Suite access…';
     try{const data=await api('/suite/api/entitlement');
-      status.textContent=data.active?`Suite active through ${new Date(data.period_end).toLocaleDateString()}.`:
-        'No active Suite subscription is linked to this V200 account.';
-      cancel.hidden=!data.active;
+      status.textContent=data.active?`Suite active through ${new Date(data.period_end).toLocaleString()}.`:
+        'No active Suite access is linked to this V200 account.';
+      cancel.hidden=!(data.active && data.auto_renews===true);
     }catch(e){status.textContent=e.message;cancel.hidden=true;}
   });
   subscribe.addEventListener('click',async()=>{
-    subscribe.disabled=true;status.textContent='Opening PayPal subscription checkout…';
-    try{const data=await api('/suite/api/subscription','POST');location.assign(data.approval_url);}
+    subscribe.disabled=true;status.textContent='Opening one-time PayPal checkout…';
+    try{checkoutKey ||= crypto.randomUUID();
+      const data=await api('/suite/api/subscription','POST',checkoutKey);
+      location.assign(data.approval_url);}
     catch(e){status.textContent=e.message;subscribe.disabled=false;}
   });
   cancel.addEventListener('click',async()=>{
-    if(!confirm('Cancel future Volvo Suite renewals? Paid-through access remains available.'))return;
+    if(!confirm('Cancel future renewals of your existing Volvo Suite subscription? Paid-through access remains available.'))return;
     cancel.disabled=true;status.textContent='Cancelling at PayPal…';
-    try{const data=await api('/suite/api/cancel','POST');status.textContent=`Renewal cancelled. Paid-through date: ${new Date(data.period_end).toLocaleDateString()}.`;cancel.hidden=true;}
+    try{const data=await api('/suite/api/cancel','POST');status.textContent=`Renewal cancelled. Paid-through date: ${new Date(data.period_end).toLocaleString()}.`;cancel.hidden=true;}
     catch(e){status.textContent=e.message;cancel.disabled=false;}
   });
 })();
