@@ -1,4 +1,4 @@
-param([string]$OutputDirectory)
+param([string]$OutputDirectory, [string]$ZigArchivePath)
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -56,11 +56,17 @@ if ($LASTEXITCODE -ne 0) { throw 'Volvo monitor x86 warnings-as-errors build fai
 $zigUri = 'https://ziglang.org/download/0.14.1/zig-x86_64-windows-0.14.1.zip'
 $zigSha256 = '554f5378228923ffd558eac35e21af020c73789d87afeabf4bfd16f2e6feed2c'
 $zigArchive = Join-Path $dist 'zig-0.14.1.zip'
-Invoke-WebRequest -Uri $zigUri -OutFile $zigArchive
+if ([string]::IsNullOrWhiteSpace($ZigArchivePath)) {
+    Invoke-WebRequest -Uri $zigUri -OutFile $zigArchive
+} else {
+    Copy-Item -LiteralPath $ZigArchivePath -Destination $zigArchive
+}
 if ((Get-FileHash -LiteralPath $zigArchive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $zigSha256) {
     throw 'Zig compiler archive SHA-256 did not match the pinned official checksum.'
 }
-Expand-Archive -LiteralPath $zigArchive -DestinationPath (Join-Path $dist 'zig')
+New-Item -ItemType Directory -Path (Join-Path $dist 'zig') | Out-Null
+& tar.exe -xf $zigArchive -C (Join-Path $dist 'zig')
+if ($LASTEXITCODE -ne 0) { throw 'Pinned Zig compiler archive could not be extracted.' }
 $zigExe = Join-Path $dist 'zig\zig-x86_64-windows-0.14.1\zig.exe'
 if (-not (Test-Path -LiteralPath $zigExe -PathType Leaf)) { throw 'Pinned Zig compiler was not found.' }
 $env:PATH = (Split-Path -Parent $zigExe) + [IO.Path]::PathSeparator + $env:PATH
@@ -95,8 +101,10 @@ foreach ($name in $flashTests) {
 }
 
 $report = Join-Path $dist 'self_test_report.txt'
-& (Join-Path $package 'VolvoSuite.exe') --self-test $report
-if ($LASTEXITCODE -ne 0 -or
+$selfTest = Start-Process -FilePath (Join-Path $package 'VolvoSuite.exe') `
+    -ArgumentList ('--self-test "' + $report + '"') -Wait -PassThru -WindowStyle Hidden
+if ($selfTest.ExitCode -ne 0 -or
+    -not (Test-Path -LiteralPath $report -PathType Leaf) -or
     (Get-Content -LiteralPath $report -Raw).Contains('MISSING')) {
     throw 'VolvoSuite --self-test reported a missing package resource.'
 }
