@@ -1,0 +1,13 @@
+OK VolvoSuite.exe
+OK EspFlash.ps1
+MISSING README.md
+MISSING tools\V200P2Host.exe
+MISSING tools\VolvoP2P3Monitor.exe
+MISSING DIY\README.md
+MISSING DIY\source\LICENSE
+MISSING DIY\V200P2Host-source\LICENSE
+MISSING DIY\SHA256SUMS.txt
+MISSING DIY\firmware\ESP32S3_P2P3_Turbo_Retest_APP_ONLY_0x10000.bin
+MISSING DIY\hardware\ESP_P2_P3_Wiring.svg
+MISSING DIY\print\P3_ESP32_Terminal_Carrier_Organizer.stl
+MISSING DIY\VolvoSuite_ESP_DIY_Kit_*.zip
