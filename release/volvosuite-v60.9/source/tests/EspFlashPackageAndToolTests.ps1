@@ -53,7 +53,7 @@ if (Test-Path -LiteralPath $preparedPython -PathType Leaf) {
     }
 }
 
-$text = [IO.File]::ReadAllText($flash)
+$text = [IO.File]::ReadAllText($flash).Replace("`r`n", "`n")
 $tool = $text.LastIndexOf('$script:FlasherPython = Resolve-EsptoolPython')
 $dryRun = $text.LastIndexOf('if ($PrepareToolOnly)')
 $idle = $text.LastIndexOf("`nAssert-EspIdle`n")
