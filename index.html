@@ -562,16 +562,17 @@ html[data-theme="light"] #software .paid-card .download-btn:hover{background:var
 <button class="filter" data-filter="bmw" aria-pressed="false" type="button">BMW</button>
 </div></div>
 <div class="software-grid">
-<article class="appcard product-card" id="volvoSuiteCard" data-platform="windows" data-family="v200 eeprom" data-paid="true" data-search="volvo volvosuite v60.9 p1 p2 p3 cem pin v200 esp32-s3 firmware eeprom flash" aria-labelledby="volvoSuiteTitle">
+<article class="appcard product-card" id="volvoSuiteCard" data-platform="windows" data-family="v200 eeprom" data-paid="true" data-search="volvo volvosuite v60.9.1 p1 p2 p3 cem pin v200 esp32-s3 firmware eeprom flash" aria-labelledby="volvoSuiteTitle">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · FREE DOWNLOAD</div><img src="assets/volvo-iron-mark.svg" alt="Volvo logo" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
-<h2 class="app-name" id="volvoSuiteTitle">Volvo Suite P1 / P2 / P3 · v60.9</h2>
+<h2 class="app-name" id="volvoSuiteTitle">Volvo Suite P1 / P2 / P3 · v60.9.1</h2>
 <div class="card-spec">
 <p class="app-desc"><b>Does:</b> P1, P2, and P3 CEM PIN workflows, live monitoring, known-PIN tools, and supported EEPROM/flash reads.</p>
 <p class="app-desc interface-spec"><b>Interface:</b> ESP32-S3 or Autel V200, depending on the workflow and CEM.</p>
 </div>
 <div class="card-meta"><strong>Free Windows launcher</strong> · Software tools require a one-time $50 pass for 72 hours with unlimited VINs.</div>
-<div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60.9 release</div>
-<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9/VolvoSuite_v60_9_20261220.exe">Download Suite EXE</a></div>
+<div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60.9.1 release</div>
+<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.1/VolvoSuite_v60_9_1_20261220.exe">Download Suite EXE</a></div>
+<div class="app-actions" style="margin-top:8px"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.1/VolvoSuite_v60_9_1_Complete_Source_Updated.zip">Complete source · ZIP</a></div>
 <div class="app-actions" style="margin-top:8px"><a class="download-btn" href="downloads/VolvoSuite_ESP32S3_DIY_Hardware_Only.zip" download>DIY hardware kit · ZIP</a></div>
 <a class="app-desc" href="volvo-suite.html#setup">Parts list, diagrams, print and assembly guide ↗</a>
 </article>
@@ -997,7 +998,7 @@ async function reload(){
      if(page.length<100)break;
    }
    apps=releases.filter(r=>!r.draft).flatMap(r=>(r.assets||[]).filter(a=>(/\.apk$/i.test(a.name)||(a.name.toLowerCase().includes("winkfp2026")&&a.name.toLowerCase().endsWith(".exe")))&&a.state==="uploaded"&&a.name!=="V200_Fiat500_BCM_FI3_v5_4.apk").map(asset=>({asset,release:r,family:family(asset.name),count:Number(asset.download_count||0),url:asset.browser_download_url})));
-   const volvoAsset = releases.find(r => r.tag_name === "volvosuite-v60.9")?.assets?.find(a => a.name === "VolvoSuite_v60_9_20261220.exe" && a.state === "uploaded");
+   const volvoAsset = releases.find(r => r.tag_name === "volvosuite-v60.9.1")?.assets?.find(a => a.name === "VolvoSuite_v60_9_1_20261220.exe" && a.state === "uploaded");
    $("volvoSuiteDownloads").textContent = Number.isSafeInteger(volvoAsset?.download_count) && volvoAsset.download_count >= 0 ? format(volvoAsset.download_count) : "Unavailable";
    const oemAsset = apps.find(app => app.url === oemDownloadUrl)?.asset;
    if (Number.isSafeInteger(oemAsset?.download_count) && oemAsset.download_count >= 0) {
