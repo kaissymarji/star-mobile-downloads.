@@ -34,8 +34,14 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or $actual -ne $env:GITHUB_SHA) {
             throw 'Source commit did not match the workflow event.'
           }
-          & (Join-Path $checkout 'release\volvosuite-v60.9\build-release.ps1')
-          if ($LASTEXITCODE -ne 0) { exit 1 }
+          try {
+            & (Join-Path $checkout 'release\volvosuite-v60.9\build-release.ps1')
+            if ($LASTEXITCODE -ne 0) { throw 'Release build returned a failure status.' }
+          } catch {
+            $message = $_.Exception.Message -replace '[\r\n]', ' '
+            Write-Host ('::error title=Clean release build failed::' + $message)
+            exit 1
+          }
       - name: Retain verified assets for tag publishing
         if: github.ref == 'refs/tags/volvosuite-v60.9'
         uses: actions/upload-artifact@v4
