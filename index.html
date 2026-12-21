@@ -745,7 +745,11 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <article class="appcard product-card" id="volvoSuiteUniversalCard" data-platform="windows" data-family="v200 eeprom" data-paid="true" data-search="volvo suite v60.9.2 versatility setup exe windows p1 p2 p3 cem esp32-s3 j2534 passthru v200" aria-labelledby="volvoSuiteUniversalTitle">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · ONE EXE</div><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
 <h2 class="app-name" id="volvoSuiteUniversalTitle">VolvoSuite v60.9.2 · Versatility</h2>
-<p class="app-desc">Download and run one Windows setup EXE to install VolvoSuite.</p>
+<div class="card-spec">
+<p class="app-desc"><b>Does:</b> P1, P2 and P3 CEM identification, live monitoring, supported PIN workflows, and read-only EEPROM/flash backups.</p>
+<p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN; P2 bench J2534 with a compatible 32-bit vendor CAN driver.</p>
+</div>
+<div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads of this setup EXE</div>
 <div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_Setup.exe">Download Setup EXE</a></div>
 <a class="app-desc" href="https://github.com/kaissymarji/star-mobile-downloads./releases/tag/volvosuite-v60.9.2">Release notes and SHA-256 ↗</a>
 </article>
@@ -1171,6 +1175,9 @@ async function reload(){
      if(page.length<100)break;
    }
    apps=releases.filter(r=>!r.draft).flatMap(r=>(r.assets||[]).filter(a=>(/\.apk$/i.test(a.name)||(a.name.toLowerCase().includes("winkfp2026")&&a.name.toLowerCase().endsWith(".exe")))&&a.state==="uploaded"&&a.name!=="V200_Fiat500_BCM_FI3_v5_4.apk").map(asset=>({asset,release:r,family:family(asset.name),count:Number(asset.download_count||0),url:asset.browser_download_url})));
+   const volvoSetupAsset = releases.find(r => !r.draft && r.tag_name === "volvosuite-v60.9.2")?.assets?.find(a => a.name === "VolvoSuite_v60_9_2_Setup.exe" && a.state === "uploaded");
+   const volvoSetupCount = $("volvoSuiteDownloads");
+   if (volvoSetupCount) volvoSetupCount.textContent = Number.isSafeInteger(volvoSetupAsset?.download_count) && volvoSetupAsset.download_count >= 0 ? format(volvoSetupAsset.download_count) : "Unavailable";
    const oemAsset = apps.find(app => app.url === oemDownloadUrl)?.asset;
    if (Number.isSafeInteger(oemAsset?.download_count) && oemAsset.download_count >= 0) {
      oemCount.textContent = format(oemAsset.download_count);
@@ -1199,6 +1206,7 @@ async function reload(){
  }catch(err){
    if (!oemStatus.textContent) oemStatus.textContent = " · last known";
    if(!loaded&&$("winkfpDownloads"))$("winkfpDownloads").textContent="Unavailable";
+   if(!loaded&&$("volvoSuiteDownloads"))$("volvoSuiteDownloads").textContent="Unavailable";
    $("statusText").textContent=loaded?"Could not refresh — showing previously loaded releases.":"GitHub is temporarily unavailable. Please refresh.";
  }finally{$("refresh").disabled=false;render();}
 }
