@@ -742,13 +742,21 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <button class="filter" data-filter="bmw" aria-pressed="false" type="button">BMW</button>
 </div></div>
 <div class="software-grid">
-<article class="appcard product-card" id="volvoSuiteUniversalCard" data-platform="windows" data-family="v200 eeprom" data-paid="true" data-search="volvo suite v60.9.2 versatility setup exe windows p1 p2 p3 cem esp32-s3 j2534 passthru v200" aria-labelledby="volvoSuiteUniversalTitle">
+<article class="appcard product-card" id="volvoSuiteUniversalCard" data-platform="windows" data-family="v200 eeprom" data-paid="true" data-search="volvo suite v60.9.2 versatility setup exe windows locksmith cem security pin recovery verification microcontroller eeprom flash dump p1 p2 p3 esp32-s3 j2534 v200" aria-labelledby="volvoSuiteUniversalTitle">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · ONE EXE</div><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
 <h2 class="app-name" id="volvoSuiteUniversalTitle">VolvoSuite v60.9.2 · Versatility</h2>
+<p class="app-desc"><b>For locksmith work:</b> Recover or verify supported Volvo CEM security PINs, then save read-only microcontroller EEPROM/flash dumps for authorized module service.</p>
 <div class="card-spec">
-<p class="app-desc"><b>Does:</b> P1, P2 and P3 CEM identification, live monitoring, supported PIN workflows, and read-only EEPROM/flash backups.</p>
-<p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN; P2 bench J2534 with a compatible 32-bit vendor CAN driver.</p>
+<p class="app-desc"><b>Capabilities:</b> P1 memory capture; P2/P3 ESP PIN search; CEM identification, live monitoring, local dump verification and export, and ESP firmware tools.</p>
+<p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN; P2 bench J2534 with an installed 32-bit vendor CAN driver.</p>
 </div>
+<details class="product-details"><summary>Capabilities and coverage</summary>
+<p class="app-desc"><b>P1:</b> ESP PIN search and known-PIN unlock; supported right-MCU EEPROM and full-flash reads with dual-read SHA-256. P1 search is experimental, and some backups are not clone-ready.</p>
+<p class="app-desc"><b>P2:</b> Full PIN search through ESP32-S3 with progress and checkpoints. The bench J2534 helper identifies the CEM and verifies a known PIN; it does not perform full PIN search.</p>
+<p class="app-desc"><b>P3:</b> ESP VIN-bound PIN search, live monitoring and retest. The P3 V200 PIN/data-flash reader is a separately delivered account module.</p>
+<p class="app-desc"><b>Dump and device tools:</b> CEM Service Center checks local dumps, shows hex data and exports hash-checked copies. ESP tools include firmware updating and board/CAN controls.</p>
+<p class="app-desc"><b>Limits:</b> Coverage depends on the CEM and firmware. Key programming, cloning, module writes and a complete early P2 28F400 OBD dump are not claimed. The bundled prebuilt ESP firmware is v60.1; new v60.9.2 runtime firmware features require a source build with ESP-IDF v5.x.</p>
+</details>
 <div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads of this setup EXE</div>
 <div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_Setup.exe">Download Setup EXE</a></div>
 <a class="app-desc" href="https://github.com/kaissymarji/star-mobile-downloads./releases/tag/volvosuite-v60.9.2">Release notes and SHA-256 ↗</a>
