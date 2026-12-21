@@ -760,10 +760,10 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <h2 class="app-name" id="volvoSuiteUniversalTitle">Volvo Suite Universal</h2>
 <div class="card-spec">
 <p class="app-desc"><b>Supports:</b> P1, P2 and P3 CEM launcher workflows, ESP32-S3 live monitoring, and firmware update resources. Compatibility depends on the exact CEM.</p>
-<p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN. The optional P2 bench J2534-1 path needs a separate 32-bit helper and vendor CAN driver; they are not in this EXE download.</p>
+<p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN. The bundled P2 bench SAE J2534-1 helper works with an installed 32-bit vendor CAN driver (Autel V200, OpenPort 2.0, Mongoose, DiCE, Scanmatik).</p>
 </div>
-<details class="product-details"><summary>J2534 and module details</summary><p class="app-desc">The P2 J2534 helper source supports installed 32-bit drivers such as Autel V200, OpenPort 2.0, Mongoose, DiCE, and Scanmatik for bench identification, known-PIN verification, and exit/wake. Full P2 search uses ESP32-S3. P1/P3 V200 modules require separate account delivery. In-car P2 J2534 dual-CAN routing is unverified.</p></details>
-<div class="card-meta"><strong>Free Windows launcher</strong> · Software modules require a separate access pass.</div>
+<details class="product-details"><summary>J2534 and module details</summary><p class="app-desc">The P2 J2534 helper and ESP monitor install from this EXE on first launch. The helper supports bench identification, known-PIN verification, and exit/wake. Full P2 search uses ESP32-S3. P1/P3 V200 readers require separate account delivery. In-car P2 J2534 dual-CAN routing is unverified.</p></details>
+<div class="card-meta"><strong>Single Windows EXE</strong> · Bundled J2534 helper and ESP monitor; live tools require valid access.</div>
 <div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvo-suite-universal-20261221/Volvo_Suite_Universal.exe">Download Universal EXE</a></div>
 <a class="app-desc" href="https://github.com/kaissymarji/star-mobile-downloads./releases/tag/volvo-suite-universal-20261221">Release notes and checksum ↗</a>
 </article>
