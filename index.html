@@ -531,6 +531,186 @@ html[data-theme="light"] #software .paid-card .download-btn:hover{background:var
 #software .delivery-help{font-size:11px;line-height:1.35;padding-top:4px}
 #software .delivery-help a{color:var(--cyan);font-weight:750;text-decoration:underline;text-underline-offset:2px}
 #software .delivery-help small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+
+/* Command Center visual refresh — presentation only; all catalog markup and behavior retained. */
+html[data-theme="light"]{
+  --cc-bg:#f3f6fa;--cc-surface:#ffffff;--cc-surface-alt:#f8fafc;
+  --cc-text:#172b42;--cc-muted:#475d73;--cc-border:#d7e1eb;
+  --cc-primary:#1559a7;--cc-primary-hover:#104480;
+  --cc-shadow:0 2px 4px #263c5610,0 9px 22px #263c5608;
+  --cc-paid:#805716;--cc-paid-wash:#fffbf2;--cc-paid-border:#dac395;
+  --cc-focus:#1769c2;
+}
+html[data-theme="dark"]{
+  --cc-bg:#0c1523;--cc-surface:#142236;--cc-surface-alt:#17283c;
+  --cc-text:#f1f6fd;--cc-muted:#b9c9da;--cc-border:#344a61;
+  --cc-primary:#79d8e9;--cc-primary-hover:#a0e6f0;
+  --cc-shadow:0 2px 5px #0003,0 9px 22px #0002;
+  --cc-paid:#f3cf8b;--cc-paid-wash:#24251f;--cc-paid-border:#80663c;
+  --cc-focus:#8ce6f7;
+}
+html[data-theme] body{background:var(--cc-bg);color:var(--cc-text);font-size:15px;line-height:1.5}
+.wrap{width:min(100%,1560px);padding-inline:clamp(16px,2.3vw,32px)}
+html[data-theme] .topline{background:var(--cc-surface);border-color:var(--cc-border);box-shadow:0 1px 8px #1027420a}
+.header{min-height:70px;gap:14px;padding-block:11px}
+.identity{gap:10px}
+.brandicon{width:42px;height:42px;border-radius:11px}
+.brandicon svg{width:32px;height:32px}
+.brandname{font-size:16px;letter-spacing:.015em;line-height:1.15}
+.brandsub{font-size:9px;letter-spacing:.07em;margin-top:4px}
+.head-actions{gap:6px}
+html[data-theme] .navbtn,html[data-theme] #themeSelector{min-height:38px;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:700;line-height:1.35}
+html[data-theme] .theme-control{gap:6px}
+html[data-theme] #themeSelector{max-width:none}
+.dashboard-title{
+  position:relative;margin:22px 0 12px;display:flex;align-items:center;gap:18px;
+  min-height:128px;padding:clamp(20px,2.5vw,32px);border-radius:16px;overflow:hidden;
+  background:radial-gradient(ellipse at 100% 0%,#225da3 0%,transparent 55%),linear-gradient(112deg,#10243d,#143c68);
+  border:1px solid #294f7a;box-shadow:0 5px 18px #102a4d15;color:#fff;
+}
+.dashboard-title>div{min-width:0}
+html[data-theme] .dashboard-title h1{font-size:clamp(26px,3vw,39px);letter-spacing:-.04em;line-height:1.12;font-weight:800;color:#fff}
+html[data-theme] .dashboard-title p{font-size:14px;color:#d2e3f5;margin:6px 0 0;line-height:1.45}
+html[data-theme] .dashboard-title .utility-link{color:#fff;background:#ffffff13;border:1px solid #ffffff50;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;line-height:1.3;text-decoration:none;min-height:36px}
+html[data-theme] .dashboard-title .utility-link:hover{background:#ffffff25}
+#homepagePanel{margin-bottom:12px;overflow-wrap:anywhere}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+html[data-theme] .kpi{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px;align-content:start;
+  min-width:0;min-height:100px;padding:14px 16px;background:var(--cc-surface);
+  border:1px solid var(--cc-border);border-radius:12px;box-shadow:var(--cc-shadow);
+}
+html[data-theme] .kpi .k-label{display:block;font-size:12px;font-weight:650;color:var(--cc-muted);line-height:1.3}
+html[data-theme] .kpi strong{display:block;font-size:clamp(24px,2.3vw,32px);font-weight:800;letter-spacing:-.035em;color:var(--cc-primary);line-height:1.12;overflow-wrap:normal}
+html[data-theme] .kpi small{display:block;font-size:11px;line-height:1.3;color:var(--cc-muted)}
+.catalog-toolbar{gap:10px;margin:0 0 14px;align-items:center}
+html[data-theme] .searchrow{
+  min-height:48px;height:auto;flex:1 1 260px;min-width:0;padding:0 13px;
+  background:var(--cc-surface);border:1px solid var(--cc-border);border-radius:10px;
+}
+.searchrow input{min-width:0;height:46px;font-size:15px}
+html[data-theme] .searchrow:focus-within{outline:2px solid var(--cc-focus);outline-offset:2px}
+.searchrow input:focus-visible{outline:none}
+.filters{gap:6px}
+html[data-theme] .filter{min-height:43px;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700}
+.software-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+html[data-theme] #software .appcard{
+  gap:9px;min-width:0;padding:17px 16px;border:1px solid var(--cc-border);border-radius:14px;
+  background:var(--cc-surface);box-shadow:var(--cc-shadow);overflow-wrap:anywhere;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+html[data-theme] #software .paid-card{
+  border-color:var(--cc-paid-border);background:linear-gradient(155deg,var(--cc-paid-wash),var(--cc-surface) 48%);
+  box-shadow:inset 3px 0 0 var(--cc-paid-border),var(--cc-shadow);
+}
+html[data-theme] #software #windowsFeatured{border-color:var(--cc-primary)}
+html[data-theme] #software .card-label{font-size:11px;line-height:1.35;letter-spacing:.045em;font-weight:800;color:var(--cc-primary)}
+html[data-theme] #software .paid-card .card-label{color:var(--cc-paid)}
+#software .appcard img{max-width:42%;object-fit:contain;flex-shrink:0}
+#software .brand-card-logo{width:42px;height:42px;box-shadow:0 0 0 1px #8798a633}
+html[data-theme] #software .app-name{font-size:18px;line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cc-text)}
+html[data-theme] #software .app-desc{font-size:13px;line-height:1.5;color:var(--cc-muted)}
+#software .card-spec{gap:5px;margin:0}
+html[data-theme] #software .card-spec .app-desc{line-height:1.48}
+html[data-theme] #software .card-spec b{color:var(--cc-text)}
+html[data-theme] #software .card-spec .interface-spec{color:var(--cc-muted);font-weight:500}
+html[data-theme] #software .card-spec .interface-spec b{color:var(--cc-primary)}
+html[data-theme] #software .card-meta{font-size:12px;line-height:1.48;color:var(--cc-muted)}
+html[data-theme] #software .card-meta strong{color:var(--cc-text);font-weight:750}
+html[data-theme] #software .paid-card .card-meta strong{color:var(--cc-paid)}
+html[data-theme] #software .product-details{font-size:12px;line-height:1.5;color:var(--cc-muted);margin:0}
+html[data-theme] #software .product-details summary{
+  min-height:32px;padding:6px 0;font-weight:650;color:var(--cc-primary);overflow-wrap:anywhere;
+}
+html[data-theme] #software .paid-card .product-details summary{color:var(--cc-paid)}
+#software .product-details[open]{border-top:1px solid var(--cc-border);border-bottom:1px solid var(--cc-border);padding:4px 0 8px}
+#software .appcard > .app-actions{margin-top:auto;gap:6px}
+#software .appcard > .app-actions + .app-actions{margin-top:0!important}
+html[data-theme] #software .download-btn{
+  min-height:44px;padding:11px 12px;border-radius:9px;border:1px solid transparent;
+  background:var(--cc-primary);color:#fff;font-size:13px;font-weight:800;line-height:1.35;
+  text-align:center;transition:background .15s ease,border-color .15s ease;
+}
+html[data-theme="dark"] #software .download-btn{color:#09232d}
+html[data-theme] #software .download-btn:hover{background:var(--cc-primary-hover)}
+html[data-theme] #software .paid-card .download-btn{
+  background:var(--cc-paid-wash);color:var(--cc-paid);border-color:var(--cc-paid-border);
+}
+html[data-theme] #software .paid-card .download-btn:hover{background:var(--cc-surface-alt);border-color:var(--cc-paid);filter:none}
+html[data-theme] #software .delivery-help{font-size:12px;line-height:1.45;border-top:1px solid var(--cc-border);padding-top:9px}
+html[data-theme] #software .delivery-help small{font-size:11px;line-height:1.4;color:var(--cc-muted)}
+html[data-theme] #software .delivery-help a{color:var(--cc-paid)}
+#software .appcard>a.app-desc{min-height:28px;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+#software .appcard>a.app-desc:hover{color:var(--cc-primary)}
+.catalog-foot{font-size:12px;margin:14px 0 0;gap:10px}
+.catalog-controls{gap:8px}
+.catalog-foot button{min-height:40px;font-size:12px;border-radius:8px;padding:8px 12px}
+html[data-theme] .vin-drawer{margin:16px 0 0;border:1px solid var(--cc-border);border-radius:12px;box-shadow:var(--cc-shadow);background:var(--cc-surface)}
+.vin-drawer>summary{padding:14px 16px;min-height:48px;font-size:14px}
+.vin-drawer>summary span{font-size:12px}
+.vin-drawer .vin-body{padding:14px 16px}
+.vin-form input,.vin-form button{min-height:44px;font-size:14px}
+.bottom-links{margin:18px 0 8px;gap:16px}
+.bottom-links a,.bottom-links button,.bottom-links .owner-dropdown summary{min-height:34px;font-size:12px}
+.footertext{font-size:11px;line-height:1.5;padding:8px 0 12px}
+html[data-theme] :is(a,button,summary,input,select):focus-visible{outline:2px solid var(--cc-focus);outline-offset:3px}
+html[data-theme] .searchrow input:focus-visible{outline:none}
+@media(hover:hover){
+  html[data-theme] #software .appcard:hover{border-color:var(--cc-primary);box-shadow:0 5px 22px #162b541c}
+  html[data-theme] #software .paid-card:hover{border-color:var(--cc-paid)}
+}
+@media(max-width:1280px){.software-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:890px){
+  .software-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header{gap:10px}
+  .head-actions{flex:1 1 100%}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalog-toolbar{gap:9px}
+  .filters,.searchrow{flex:1 1 100%}
+  .filters{flex-wrap:wrap}
+  .filter{flex:1 0 auto}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:16px}
+  .wrap{padding-inline:14px}
+  .topline{position:relative}
+  .header{padding-block:12px;gap:10px;min-height:0}
+  .brandname{font-size:15px}
+  .brandsub{font-size:9px}
+  .head-actions{gap:5px}
+  html[data-theme] .navbtn,html[data-theme] #themeSelector{min-height:38px;font-size:12px;padding:8px 9px}
+  .dashboard-title{margin:14px 0 10px;padding:19px 15px;gap:10px;min-height:0;flex-wrap:wrap;border-radius:12px}
+  html[data-theme] .dashboard-title h1{font-size:28px}
+  html[data-theme] .dashboard-title p{font-size:13px}
+  html[data-theme] .dashboard-title .utility-link{min-height:38px;padding:9px 11px}
+  .kpis{gap:8px;margin-bottom:14px}
+  html[data-theme] .kpi{min-height:84px;padding:10px 12px}
+  html[data-theme] .kpi strong{font-size:25px}
+  html[data-theme] .kpi .k-label{font-size:12px}
+  html[data-theme] .kpi small{font-size:10px}
+  .searchrow input{font-size:16px}
+  html[data-theme] .filter{font-size:12px;min-height:44px;padding:7px 12px}
+  .software-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  html[data-theme] #software .appcard{padding:16px;gap:9px}
+  html[data-theme] #software .app-name{font-size:19px}
+  html[data-theme] #software .app-desc{font-size:14px}
+  html[data-theme] #software .card-meta,html[data-theme] #software .product-details,html[data-theme] #software .delivery-help{font-size:13px}
+  html[data-theme] #software .product-details summary{min-height:40px;padding:9px 0}
+  html[data-theme] #software .download-btn{min-height:48px;font-size:14px}
+  .catalog-foot{font-size:12px}
+  .catalog-foot button{min-height:44px}
+  .vin-drawer>summary span{float:none;display:block;margin-top:2px;font-size:11px}
+}
+@media(max-width:360px){
+  .wrap{padding-inline:10px}
+  html[data-theme] .navbtn,html[data-theme] #themeSelector{padding:7px 8px}
+  html[data-theme] .dashboard-title h1{font-size:25px}
+  html[data-theme] .kpi strong{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  #software .appcard,#software .download-btn{transition:none}
+}
+
 </style>
 <script src="recovery-redirect.js?v=20261121"></script>
 </head>
