@@ -29,8 +29,8 @@
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
         <p>The public Windows installer includes the P1, P2, and P3 launcher tabs, interface helpers and ESP32-S3 firmware helpers. Sign in with your V200 account and check access, then select Install available tools to fetch the additional prebuilt reader modules.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_VIN_Pass_Private_Delivery_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.2 installer</a><a class="button alt" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_Complete_Source_Updated.zip">Download matching source · ZIP</a></div>
-        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">5d98189692be8efdc094ff46eab125567b2306e927ace379c6183e6a5ab9d836</code><br>Source ZIP SHA-256: <code style="overflow-wrap:anywhere">7b137562521f3237c42d2015396a3dd9918db17469378b15a564cdf5c37d97c6</code></p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_VIN_Pass_Private_Delivery_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.2 installer</a></div>
+        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">5d98189692be8efdc094ff46eab125567b2306e927ace379c6183e6a5ab9d836</code></p>
         <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads of this installer.</p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
@@ -70,7 +70,7 @@
           <p>Download the Windows installer above, install and open Volvo Suite, and sign in with your V200 account. Check access and select Install available tools to download your prebuilt reader modules. Review platform compatibility below. Contact official support for revision-specific software updates.</p>
         </div>
         <p class="small">The Windows launcher verifies its bundled ESP32-S3 firmware in Flash / Update ESP32. Its flasher also verifies SHA-256 on PowerShell hosts without Get-FileHash. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the access check.</p>
-        <p class="small">GPL-covered module source and license notices are available in the public matching source ZIP above. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
+        <p class="small">GPL-covered module source and license notices are available in the public matching source ZIP on the GitHub release. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
           <tr><td>P1 CEM tools</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The publisher reports ESP PIN recovery on multiple CEMs, around 3 minutes in a recent test; the detailed compatibility list has not been published. Direct Android V200 live reading remains unverified on a phone.</td></tr>
           <tr><td>P2 CEM tools</td><td>ESP32-S3</td><td>The publisher reports full ESP PIN recovery on multiple CEMs, around 14 minutes in a recent test; the detailed compatibility list has not been published.</td></tr>
