@@ -28,9 +28,9 @@
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
-        <p>The Windows app has P1, P2, and P3 tabs for their ESP32-S3 and V200 workflows. Sign in with your V200 account and buy a pass before launching a hardware module. Those module executables are delivered privately after the access check; they are not inside the public download.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_VIN_Pass_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.2 installer</a></div>
-        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">e3b3d0e704eb699f24501c4154e2540a279842db8fb6fed988864e2ca67a7646</code></p>
+        <p>The public Windows installer includes the P1, P2, and P3 launcher tabs, interface helpers and ESP32-S3 firmware helpers. Sign in with your V200 account and check access, then select Install available tools to fetch the additional prebuilt reader modules.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_VIN_Pass_Private_Delivery_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.2 installer</a><a class="button alt" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_Complete_Source_Updated.zip">Download matching source · ZIP</a></div>
+        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">5d98189692be8efdc094ff46eab125567b2306e927ace379c6183e6a5ab9d836</code><br>Source ZIP SHA-256: <code style="overflow-wrap:anywhere">7b137562521f3237c42d2015396a3dd9918db17469378b15a564cdf5c37d97c6</code></p>
         <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads of this installer.</p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
@@ -67,13 +67,13 @@
           <p class="small">Original December 16 physical models, recovered from the private v60.5 backup; dimensions are estimates and fit has not been newly tested. See the included assembly guide for the complete printable-file list.</p>
           <p class="small">Public DIY package: hardware instructions, diagrams and STL models only. No firmware images, executable, editable CAD project, development source or programming scripts are included. Applicable open-source license and corresponding-source obligations remain in effect.</p>
           <h3>Windows installation</h3>
-          <p>Download the Windows installer above, install and open Volvo Suite, and sign in with your V200 account. Review platform compatibility below. Contact official support for revision-specific software updates.</p>
+          <p>Download the Windows installer above, install and open Volvo Suite, and sign in with your V200 account. Check access and select Install available tools to download your prebuilt reader modules. Review platform compatibility below. Contact official support for revision-specific software updates.</p>
         </div>
         <p class="small">The Windows launcher verifies its bundled ESP32-S3 firmware in Flash / Update ESP32. Its flasher also verifies SHA-256 on PowerShell hosts without Get-FileHash. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the access check.</p>
-        <p class="small">GPL-covered module source and license notices accompany the recipient's module download. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
+        <p class="small">GPL-covered module source and license notices are available in the public matching source ZIP above. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
-          <tr><td>P1 CEM tools</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The ESP firmware recovered a PIN on one 31327215 bench CEM; other modules and in-car operation require their own validation. Direct Android V200 live reading remains unverified on a phone.</td></tr>
-          <tr><td>P2 CEM tools</td><td>ESP32-S3</td><td>Bounded Start/Stop checks passed on CEM-L 30728542 and CEM-H 30786890. Full P2 PIN recovery on this firmware is not yet verified.</td></tr>
+          <tr><td>P1 CEM tools</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The publisher reports ESP PIN recovery on multiple CEMs, around 3 minutes in a recent test; the detailed compatibility list has not been published. Direct Android V200 live reading remains unverified on a phone.</td></tr>
+          <tr><td>P2 CEM tools</td><td>ESP32-S3</td><td>The publisher reports full ESP PIN recovery on multiple CEMs, around 14 minutes in a recent test; the detailed compatibility list has not been published.</td></tr>
           <tr><td>P3 CEM tools</td><td>ESP32-S3 or V200</td><td>Bench tested on one Delphi P3 CEM; other variants unverified</td></tr>
         </tbody></table>
         <h3>Measured bench rates</h3>
@@ -134,7 +134,7 @@
   const output=document.getElementById('volvoSuiteDownloads');
   fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60.9.2',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('GitHub count unavailable');return response.json();})
-    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_9_2_VIN_Pass_Setup.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
+    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_9_2_VIN_Pass_Private_Delivery_Setup.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
     .catch(()=>{output.textContent='Unavailable';});
 })();
 (() => {

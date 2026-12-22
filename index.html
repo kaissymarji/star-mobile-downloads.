@@ -750,6 +750,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <p class="app-desc"><b>Capabilities:</b> P1 memory capture; P2/P3 ESP PIN search; CEM identification, live monitoring, local dump verification and export, and ESP firmware tools.</p>
 <p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN; P2 bench J2534 with an installed 32-bit vendor CAN driver.</p>
 <p class="app-desc"><b>Access:</b> $5 USD one-time lifetime pass for one VIN, or $50 USD one-time unlimited VINs for 72 hours. Both require a confirmed V200 account.</p>
+<p class="app-desc">The public installer includes the launcher, interface and firmware helpers. Sign in and check access to install the additional prebuilt reader modules.</p>
 </div>
 <details class="product-details"><summary>Capabilities and coverage</summary>
 <p class="app-desc"><b>P1:</b> ESP PIN search and known-PIN unlock; supported right-MCU EEPROM and full-flash reads with dual-read SHA-256. P1 search is experimental, and some backups are not clone-ready.</p>
@@ -759,7 +760,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <p class="app-desc"><b>Limits:</b> Coverage depends on the CEM and firmware. Key programming, cloning, module writes and a complete early P2 28F400 OBD dump are not claimed. The bundled prebuilt ESP firmware is v60.1; new v60.9.2 runtime firmware features require a source build with ESP-IDF v5.x.</p>
 </details>
 <div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads of this installer</div>
-<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_VIN_Pass_Setup.exe">Download Setup EXE</a></div>
+<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_VIN_Pass_Private_Delivery_Setup.exe">Download Setup EXE</a></div>
 <a class="app-desc" href="volvo-suite.html#downloads">Installer details and SHA-256 ↗</a>
 </article>
 <article class="appcard product-card" id="windowsFeatured" data-platform="windows" data-family="bmw windows" data-paid="true" data-search="winkfp bmw k+d-can kdcan programming ecu flashing exe" aria-labelledby="winkfpTitle">
@@ -1184,7 +1185,7 @@ async function reload(){
      if(page.length<100)break;
    }
    apps=releases.filter(r=>!r.draft).flatMap(r=>(r.assets||[]).filter(a=>(/\.apk$/i.test(a.name)||(a.name.toLowerCase().includes("winkfp2026")&&a.name.toLowerCase().endsWith(".exe")))&&a.state==="uploaded"&&a.name!=="V200_Fiat500_BCM_FI3_v5_4.apk").map(asset=>({asset,release:r,family:family(asset.name),count:Number(asset.download_count||0),url:asset.browser_download_url})));
-   const volvoSetupAsset = releases.find(r => !r.draft && r.tag_name === "volvosuite-v60.9.2")?.assets?.find(a => a.name === "VolvoSuite_v60_9_2_VIN_Pass_Setup.exe" && a.state === "uploaded");
+   const volvoSetupAsset = releases.find(r => !r.draft && r.tag_name === "volvosuite-v60.9.2")?.assets?.find(a => a.name === "VolvoSuite_v60_9_2_VIN_Pass_Private_Delivery_Setup.exe" && a.state === "uploaded");
    const volvoSetupCount = $("volvoSuiteDownloads");
    if (volvoSetupCount) volvoSetupCount.textContent = Number.isSafeInteger(volvoSetupAsset?.download_count) && volvoSetupAsset.download_count >= 0 ? format(volvoSetupAsset.download_count) : "Unavailable";
    const oemAsset = apps.find(app => app.url === oemDownloadUrl)?.asset;
