@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Volvo Suite P1/P2/P3 for Windows: ESP32-S3 and V200 CEM workflows, free launcher download, and a one-time 72-hour access pass.">
+  <meta name="description" content="Volvo Suite P1/P2/P3 for Windows: free installer, a $5 lifetime single-VIN pass, or a $50 unlimited 72-hour pass.">
   <title>Volvo Suite P1/P2/P3 | Star Mobile Service</title>
   <style>
     :root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#ecf9ff;background:#071522}
@@ -22,14 +22,15 @@
       <span class="eyebrow">Volvo software and hardware</span> <span class="pill">P1 · P2 · P3</span>
       <h1>Volvo Suite P1 / P2 / P3</h1>
       <p class="muted">Windows launcher for the current P1, P2, and P3 tools. Choose the V200 or ESP32-S3 workflow inside the app. Compatibility depends on the exact CEM and interface.</p>
-      <div class="notice">The Windows executable is a free public download. Software modules require a confirmed V200 account and a separate <strong>$50 USD one-time pass for 72 hours</strong>, with unlimited VINs during the pass. The assembled $500 hardware pre-order does <strong>not</strong> include software access.</div>
+      <div class="notice">The Windows installer is a free public download. Software modules require a confirmed V200 account and a separate pass: <strong>$5 USD for lifetime access to one VIN</strong>, or <strong>$50 USD for unlimited VINs for 72 hours</strong>. Both are one-time purchases. The assembled $500 hardware pre-order does <strong>not</strong> include software access.</div>
     </section>
 
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
         <p>The Windows app has P1, P2, and P3 tabs for their ESP32-S3 and V200 workflows. Sign in with your V200 account and buy a pass before launching a hardware module. Those module executables are delivered privately after the access check; they are not inside the public download.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.1/VolvoSuite_v60_9_1_20261220.exe">Download Volvo Suite P1/P2/P3 · v60.9.1</a></div>
+        <div class="buttons"><a class="button" href="downloads/VolvoSuite_v60_9_2_VIN_Pass_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.2 installer</a></div>
+        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">e3b3d0e704eb699f24501c4154e2540a279842db8fb6fed988864e2ca67a7646</code></p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
           <p>Use the hardware-only kit to prepare your own bench electronics and print a matching tray and removable cover. The ZIP contains the parts list, illustrated assembly guide, board diagrams and six ready-to-print STL files. Software and supported updates are separate.</p>
@@ -65,10 +66,9 @@
           <p class="small">Original December 16 physical models, recovered from the private v60.5 backup; dimensions are estimates and fit has not been newly tested. See the included assembly guide for the complete printable-file list.</p>
           <p class="small">Public DIY package: hardware instructions, diagrams and STL models only. No firmware images, executable, editable CAD project, development source or programming scripts are included. Applicable open-source license and corresponding-source obligations remain in effect.</p>
           <h3>Windows installation</h3>
-          <p>Download the official Windows executable above, open Volvo Suite, and sign in with your V200 account. Review platform compatibility below. Contact official support for revision-specific software updates.</p>
+          <p>Download the Windows installer above, install and open Volvo Suite, and sign in with your V200 account. Review platform compatibility below. Contact official support for revision-specific software updates.</p>
         </div>
-        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub Windows EXE downloads since v60.9.1 release.</p>
-        <p class="small">Windows launcher v60.9.1 automatically loads and verifies its bundled ESP32-S3 firmware in Flash / Update ESP32. Its flasher also verifies SHA-256 on PowerShell hosts without Get-FileHash. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the access check.</p>
+        <p class="small">The Windows launcher verifies its bundled ESP32-S3 firmware in Flash / Update ESP32. Its flasher also verifies SHA-256 on PowerShell hosts without Get-FileHash. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the access check.</p>
         <p class="small">GPL-covered module source and license notices accompany the recipient's module download. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
           <tr><td>P1 CEM tools</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The ESP firmware recovered a PIN on one 31327215 bench CEM; other modules and in-car operation require their own validation. Direct Android V200 live reading remains unverified on a phone.</td></tr>
@@ -83,7 +83,7 @@
 
     <div class="grid">
       <section class="card" id="subscribe">
-        <h2>Volvo Suite 72-hour pass</h2>
+        <h2>Unlimited 72-hour pass</h2>
         <p class="price">$50 <small>USD, one time · 72 hours</small></p>
         <p class="summary">One PayPal payment gives your V200 account 72 hours of access across unlimited VINs, starting after payment is verified. The pass does not renew automatically. Existing subscribers retain access through their paid-through date.</p>
         <p>First <a href="community.html#account">sign in to your confirmed V200 account</a>. Your PayPal email can differ; the checkout is linked to your V200 account by the server.</p>
@@ -91,7 +91,16 @@
         <p class="status" id="subscriptionStatus" role="status" aria-live="polite">Pass checkout opens when payment and private module delivery are available.</p>
       </section>
 
-      <section class="card" id="hardware">
+      <section class="card" id="single-vin">
+        <h2>Lifetime single-VIN pass</h2>
+        <p class="price">$5 <small>USD, one time · one VIN</small></p>
+        <p class="summary">One PayPal payment gives your V200 account lifetime access for one VIN, bound when you first use it. Buy another pass to use another VIN. It does not renew automatically and requires an online access check.</p>
+        <p>P1, P2, and the bundled P3 ESP firmware use the VIN entered by the technician. P3 J2534 checks the VIN read live from the CEM. First <a href="community.html#account">sign in to your confirmed V200 account</a>; the PayPal email can differ.</p>
+        <div class="buttons"><button id="vinPassButton" type="button" disabled>Single-VIN checkout pending</button><button id="vinCheckButton" class="alt" type="button">Check access</button></div>
+        <p class="status" id="vinPassStatus" role="status" aria-live="polite">Single-VIN checkout opens when payment and private module delivery are available.</p>
+      </section>
+
+      <section class="card" id="hardware" style="grid-column:1/-1">
         <h2>Assembled ESP interface pre-order</h2>
         <p class="price">$500 <small>USD, full price · US shipping included</small></p>
         <p>Includes an assembled ESP32-S3, CAN transceiver board, FRAM, printed enclosure, and OBD cable. <strong>V200 is not included.</strong> This hardware purchase does not include a Volvo Suite software pass.</p>
@@ -121,13 +130,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" integrity="sha384-1vZzpMA9zM/FgZ3vytg792eb58Gol6aHJqfvVZhI38dh7+a24GB0t8PlzGQNk4Uj" crossorigin="anonymous"></script>
 <script>
 (() => {
-  const output=document.getElementById('volvoSuiteDownloads');
-  fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60.9.1',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
-    .then(response=>{if(!response.ok)throw new Error('GitHub count unavailable');return response.json();})
-    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_9_1_20261220.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
-    .catch(()=>{output.textContent='Unavailable';});
-})();
-(() => {
   const origin='https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site';
   const config=window.V200_COMMUNITY_CONFIG;
   if (!window.supabase?.createClient || !config?.supabaseUrl || !config?.supabasePublishableKey) return;
@@ -135,13 +137,20 @@
     {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   const status=document.getElementById('subscriptionStatus');
   const subscribe=document.getElementById('subscribeButton');
+  const vinStatus=document.getElementById('vinPassStatus');
+  const vinPass=document.getElementById('vinPassButton');
   const cancel=document.getElementById('cancelButton');
-  let checkoutKey=null;
+  let checkoutKey=null,vinCheckoutKey=null;
   fetch(origin+'/suite/api/status',{cache:'no-store'}).then(r=>r.json()).then(data=>{
     if(data.subscription_checkout_open && data.price_usd==='50.00' &&
        Number(data.duration_hours)===72 && data.auto_renews===false){
       subscribe.disabled=false;subscribe.textContent='Buy 72-hour pass with PayPal';
       status.textContent='Sign in to your V200 account to buy the one-time $50 pass.';
+    }
+    if(data.vin_pass_checkout_open && data.vin_pass_price_usd==='5.00' &&
+       data.vin_pass_scope==='one_vin_lifetime' && data.vin_pass_auto_renews===false){
+      vinPass.disabled=false;vinPass.textContent='Buy one VIN with PayPal';
+      vinStatus.textContent='Sign in to your V200 account to buy the one-time $5 VIN pass.';
     }
   }).catch(()=>{});
   async function token(){const {data}=await client.auth.getSession();return data.session?.access_token||null;}
@@ -152,24 +161,46 @@
     if(idempotencyKey)headers['Idempotency-Key']=idempotencyKey;
     const r=await fetch(origin+path,{method,headers,cache:'no-store'});
     const data=await r.json().catch(()=>({}));
-    if(!r.ok){if(r.status===409)checkoutKey=null;
-      throw Error(data.error||'Pass service unavailable.');}
+    if(!r.ok){const error=Error(data.error||'Pass service unavailable.');
+      error.status=r.status;throw error;}
     return data;
   }
-  document.getElementById('checkButton').addEventListener('click',async()=>{
+  function accessSummary(data){
+    const parts=[];
+    if(data.grants?.includes('volvo_suite') && data.period_end){
+      const end=new Date(data.period_end);
+      if(!Number.isNaN(end.getTime()))parts.push(`Unlimited access through ${end.toLocaleString()}.`);
+    }
+    const bound=Array.isArray(data.vin_passes?.vins)?data.vin_passes.vins.length:0;
+    const available=Number.isSafeInteger(data.vin_passes?.unbound_count)?data.vin_passes.unbound_count:0;
+    if(bound || available)parts.push(`Lifetime single-VIN access: ${bound} bound, ${available} ready to bind.`);
+    return parts.join(' ') || 'No active Suite access is linked to this V200 account.';
+  }
+  async function checkAccess(){
     status.textContent='Checking Volvo Suite access…';
+    vinStatus.textContent='Checking Volvo Suite access…';
     try{const data=await api('/suite/api/entitlement');
-      status.textContent=data.active?`Suite active through ${new Date(data.period_end).toLocaleString()}.`:
-        'No active Suite access is linked to this V200 account.';
+      status.textContent=vinStatus.textContent=accessSummary(data);
       cancel.hidden=!(data.active && data.auto_renews===true);
-    }catch(e){status.textContent=e.message;cancel.hidden=true;}
-  });
+    }catch(e){status.textContent=vinStatus.textContent=e.message;cancel.hidden=true;}
+  }
+  document.getElementById('checkButton').addEventListener('click',checkAccess);
+  document.getElementById('vinCheckButton').addEventListener('click',checkAccess);
   subscribe.addEventListener('click',async()=>{
     subscribe.disabled=true;status.textContent='Opening one-time PayPal checkout…';
     try{checkoutKey ||= crypto.randomUUID();
       const data=await api('/suite/api/subscription','POST',checkoutKey);
       location.assign(data.approval_url);}
-    catch(e){status.textContent=e.message;subscribe.disabled=false;}
+    catch(e){if(e.status===409)checkoutKey=null;
+      status.textContent=e.message;subscribe.disabled=false;}
+  });
+  vinPass.addEventListener('click',async()=>{
+    vinPass.disabled=true;vinStatus.textContent='Opening one-time $5 PayPal checkout…';
+    try{vinCheckoutKey ||= crypto.randomUUID();
+      const data=await api('/suite/api/vin-pass','POST',vinCheckoutKey);
+      location.assign(data.approval_url);}
+    catch(e){if(e.status===409)vinCheckoutKey=null;
+      vinStatus.textContent=e.message;vinPass.disabled=false;}
   });
   cancel.addEventListener('click',async()=>{
     if(!confirm('Cancel future renewals of your existing Volvo Suite subscription? Paid-through access remains available.'))return;
