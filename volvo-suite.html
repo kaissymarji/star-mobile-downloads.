@@ -29,8 +29,9 @@
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
         <p>The Windows app has P1, P2, and P3 tabs for their ESP32-S3 and V200 workflows. Sign in with your V200 account and buy a pass before launching a hardware module. Those module executables are delivered privately after the access check; they are not inside the public download.</p>
-        <div class="buttons"><a class="button" href="downloads/VolvoSuite_v60_9_2_VIN_Pass_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.2 installer</a></div>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_VIN_Pass_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.2 installer</a></div>
         <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">e3b3d0e704eb699f24501c4154e2540a279842db8fb6fed988864e2ca67a7646</code></p>
+        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads of this installer.</p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
           <p>Use the hardware-only kit to prepare your own bench electronics and print a matching tray and removable cover. The ZIP contains the parts list, illustrated assembly guide, board diagrams and six ready-to-print STL files. Software and supported updates are separate.</p>
@@ -129,6 +130,13 @@
 <script src="community-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" integrity="sha384-1vZzpMA9zM/FgZ3vytg792eb58Gol6aHJqfvVZhI38dh7+a24GB0t8PlzGQNk4Uj" crossorigin="anonymous"></script>
 <script>
+(() => {
+  const output=document.getElementById('volvoSuiteDownloads');
+  fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads./releases/tags/volvosuite-v60.9.2',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
+    .then(response=>{if(!response.ok)throw new Error('GitHub count unavailable');return response.json();})
+    .then(release=>{const asset=(release.assets||[]).find(item=>item.name==='VolvoSuite_v60_9_2_VIN_Pass_Setup.exe'&&item.state==='uploaded');const count=asset?.download_count;output.textContent=Number.isSafeInteger(count)&&count>=0?count.toLocaleString('en-US'):'Unavailable';})
+    .catch(()=>{output.textContent='Unavailable';});
+})();
 (() => {
   const origin='https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site';
   const config=window.V200_COMMUNITY_CONFIG;

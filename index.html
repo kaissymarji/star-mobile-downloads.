@@ -758,7 +758,8 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <p class="app-desc"><b>Dump and device tools:</b> CEM Service Center checks local dumps, shows hex data and exports hash-checked copies. ESP tools include firmware updating and board/CAN controls.</p>
 <p class="app-desc"><b>Limits:</b> Coverage depends on the CEM and firmware. Key programming, cloning, module writes and a complete early P2 28F400 OBD dump are not claimed. The bundled prebuilt ESP firmware is v60.1; new v60.9.2 runtime firmware features require a source build with ESP-IDF v5.x.</p>
 </details>
-<div class="app-actions"><a class="download-btn" href="downloads/VolvoSuite_v60_9_2_VIN_Pass_Setup.exe">Download Setup EXE</a></div>
+<div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads of this installer</div>
+<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads./releases/download/volvosuite-v60.9.2/VolvoSuite_v60_9_2_VIN_Pass_Setup.exe">Download Setup EXE</a></div>
 <a class="app-desc" href="volvo-suite.html#downloads">Installer details and SHA-256 ↗</a>
 </article>
 <article class="appcard product-card" id="windowsFeatured" data-platform="windows" data-family="bmw windows" data-paid="true" data-search="winkfp bmw k+d-can kdcan programming ecu flashing exe" aria-labelledby="winkfpTitle">
@@ -1183,6 +1184,9 @@ async function reload(){
      if(page.length<100)break;
    }
    apps=releases.filter(r=>!r.draft).flatMap(r=>(r.assets||[]).filter(a=>(/\.apk$/i.test(a.name)||(a.name.toLowerCase().includes("winkfp2026")&&a.name.toLowerCase().endsWith(".exe")))&&a.state==="uploaded"&&a.name!=="V200_Fiat500_BCM_FI3_v5_4.apk").map(asset=>({asset,release:r,family:family(asset.name),count:Number(asset.download_count||0),url:asset.browser_download_url})));
+   const volvoSetupAsset = releases.find(r => !r.draft && r.tag_name === "volvosuite-v60.9.2")?.assets?.find(a => a.name === "VolvoSuite_v60_9_2_VIN_Pass_Setup.exe" && a.state === "uploaded");
+   const volvoSetupCount = $("volvoSuiteDownloads");
+   if (volvoSetupCount) volvoSetupCount.textContent = Number.isSafeInteger(volvoSetupAsset?.download_count) && volvoSetupAsset.download_count >= 0 ? format(volvoSetupAsset.download_count) : "Unavailable";
    const oemAsset = apps.find(app => app.url === oemDownloadUrl)?.asset;
    if (Number.isSafeInteger(oemAsset?.download_count) && oemAsset.download_count >= 0) {
      oemCount.textContent = format(oemAsset.download_count);
@@ -1211,6 +1215,7 @@ async function reload(){
  }catch(err){
    if (!oemStatus.textContent) oemStatus.textContent = " · last known";
    if(!loaded&&$("winkfpDownloads"))$("winkfpDownloads").textContent="Unavailable";
+   if(!loaded&&$("volvoSuiteDownloads"))$("volvoSuiteDownloads").textContent="Unavailable";
    $("statusText").textContent=loaded?"Could not refresh — showing previously loaded releases.":"GitHub is temporarily unavailable. Please refresh.";
  }finally{$("refresh").disabled=false;render();}
 }
