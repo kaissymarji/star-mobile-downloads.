@@ -14,7 +14,7 @@ This Android diagnostic workbench is under development for use with the Autel Ma
 
 [**Open Technician Account / Activation**](community.html#account)
 
-Download the app first, then complete payment. Keep your Stripe receipt. Send your Stripe receipt privately to the developer through the channel where you obtained this app link. The developer will provide the PIN only after checking payment in Stripe. Automatic delivery has not yet been configured; this public download page does not contain the code.
+New activation checkout is paused while it moves to the Star Mobile Auto business PayPal account. Downloading the APK is free. If you paid earlier, keep your receipt and use the technician account page to check or claim an existing activation. Do not pay again while the new checkout is unavailable.
 
 ### Install
 
