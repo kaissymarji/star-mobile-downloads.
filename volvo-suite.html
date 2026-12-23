@@ -28,14 +28,14 @@
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
-        <p>The v60.9.6 launcher adds a Check for updates button and shows the result of a manual check. It also checks for signed updates when opened. P3 ESP search and the P3 J2534 reader remain available with the existing $5 single-VIN and $50 unlimited passes. P1/P2 tools and bundled ESP firmware are unchanged.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.6/VolvoSuite_v60_9_6_Update_Check_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.6 installer</a></div>
-        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">db42e470ed4ef29f096c73cdd6d35b1b5c465fbc1d98b503907664d6d9b1adaf</code></p>
-        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across v60.9.2 through v60.9.6 installers.</p>
+        <p>The v60.9.8 launcher offers a free Read CEM VIN control for P1, P2 and P3 before choosing a paid VIN. P1 can use the ESP or a selected J2534 adapter as fallback. On one bench P1 CEM, four ESP VIN reads and a two-pass J2534/V200 read succeeded; P2 live VIN reading is not yet bench tested. Each $5 purchase adds one lifetime VIN token to your V200 account; a failed PayPal checkout can be retried. Manual VIN entry remains available when a live read cannot be verified. The P3 search window clarifies Arm and Resume, lets you select Safe, Fast or Turbo before Arm or while stopped, and retries one silent VIN failure on Start. The bundled ESP firmware also retries a failed VIN read; it recovered intermittent CAN transmit failures on one bench-tested Delphi P3 CEM. Each new ESP firmware version clears saved VIN, PIN and search records on that ESP; your paid VIN bindings remain with your account. Other CEM variants still need validation.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.8/VolvoSuite_v60_9_8_P3_Recovery_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.8 installer</a></div>
+        <!-- Publication gate: replace this placeholder with the SHA-256 of the final v60.9.8 installer. -->
+        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">7a4e9c0bc70991e54eeae8afca244bafa3d58babd83cb0e54f3548ce2abd22b8</code></p>
+        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers.</p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
-          <p>Use the hardware-only kit to prepare your own bench electronics and print a matching tray and removable cover. The ZIP contains the parts list, illustrated assembly guide, board diagrams and six ready-to-print STL files. Software and supported updates are separate.</p>
-          <div class="buttons"><a class="button" href="downloads/VolvoSuite_ESP32S3_DIY_Hardware_Only.zip" download>Download DIY hardware kit · ZIP (251 KB)</a></div>
+          <p>Use the parts list, assembly notes and board diagrams below to prepare your own bench electronics and plan a matching tray and removable cover. The Volvo Suite installer above includes the illustrated assembly guide and printable files.</p>
           <h3>Parts list</h3>
           <table class="support"><thead><tr><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">Specification / notes</th></tr></thead><tbody>
           <tr><td>1</td><td>ESP32-S3-DevKitC-1</td><td>N16R8, native USB data port; verify board revision.</td></tr>
@@ -65,12 +65,11 @@
           <li>Use USB power alone for the initial bench electronics check. The tray is an open bench prototype, not a sealed automotive enclosure. Confirm physical fit before relying on it.</li>
           </ol>
           <p class="small">Original December 16 physical models, recovered from the private v60.5 backup; dimensions are estimates and fit has not been newly tested. See the included assembly guide for the complete printable-file list.</p>
-          <p class="small">Public DIY package: hardware instructions, diagrams and STL models only. No firmware images, executable, editable CAD project, development source or programming scripts are included. Applicable open-source license and corresponding-source obligations remain in effect.</p>
           <h3>Windows installation</h3>
           <p>Download the Windows installer above, install and open Volvo Suite, and sign in with your V200 account. Check access to use the P3 backup reader included in the installer. Select Install available tools for the other downloadable modules. Review platform compatibility below. Contact official support for revision-specific software updates.</p>
         </div>
         <p class="small">The Windows launcher verifies its bundled ESP32-S3 firmware in Flash / Update ESP32. Its flasher also verifies SHA-256 on PowerShell hosts without Get-FileHash. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the access check.</p>
-        <p class="small">GPL-covered module source and license notices are included with the matching GitHub release assets. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
+        <p class="small">License notices are included with the installer. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
           <tr><td>P1 CEM tools</td><td>V200</td><td>V200: one 8690720 classic EEPROM read exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. The publisher reports ESP PIN recovery on multiple CEMs, around 3 minutes in a recent test; the detailed compatibility list has not been published. Direct Android V200 live reading remains unverified on a phone.</td></tr>
           <tr><td>P2 CEM tools</td><td>ESP32-S3</td><td>The publisher reports full ESP PIN recovery on multiple CEMs, around 14 minutes in a recent test; the detailed compatibility list has not been published.</td></tr>
@@ -96,7 +95,7 @@
         <h2>Lifetime single-VIN pass</h2>
         <p class="price">$5 <small>USD, one time · one VIN</small></p>
         <p class="summary">One PayPal payment gives your V200 account lifetime access for one VIN, bound when you first use it. Buy another pass to use another VIN. It does not renew automatically and requires an online access check.</p>
-        <p>P1, P2, and the bundled P3 ESP firmware use the VIN entered by the technician. P3 J2534 checks the VIN read live from the CEM. First <a href="community.html#account">sign in to your confirmed V200 account</a>; the PayPal email can differ.</p>
+        <p>The launcher offers Read CEM VIN through ESP for P1, P2 and P3, with a P1 J2534 fallback. A technician can enter the repair vehicle's VIN when a live read is unavailable, including for a replacement CEM; the first VIN used binds one $5 token. P3 J2534 also checks the CEM VIN live. First <a href="community.html#account">sign in to your confirmed V200 account</a>; the PayPal email can differ.</p>
         <div class="buttons"><button id="vinPassButton" type="button" disabled>Single-VIN checkout pending</button><button id="vinCheckButton" class="alt" type="button">Check access</button></div>
         <p class="status" id="vinPassStatus" role="status" aria-live="polite">Single-VIN checkout opens when payment and private module delivery are available.</p>
       </section>
@@ -137,7 +136,8 @@
     ['star-mobile-downloads','volvosuite-v60.9.3','VolvoSuite_v60_9_3_P3_Backup_Setup.exe'],
     ['star-mobile-downloads','volvosuite-v60.9.4','VolvoSuite_v60_9_4_Launcher_Arm_Setup.exe'],
     ['star-mobile-downloads','volvosuite-v60.9.5','VolvoSuite_v60_9_5_P3_Unified_Setup.exe'],
-    ['star-mobile-downloads','volvosuite-v60.9.6','VolvoSuite_v60_9_6_Update_Check_Setup.exe']
+    ['star-mobile-downloads','volvosuite-v60.9.6','VolvoSuite_v60_9_6_Update_Check_Setup.exe'],
+    ['star-mobile-downloads','volvosuite-v60.9.8','VolvoSuite_v60_9_8_P3_Recovery_Setup.exe']
   ];
   Promise.all(downloads.map(([repo,tag,name])=>
     fetch('https://api.github.com/repos/kaissymarji/'+repo+'/releases/tags/'+tag,
