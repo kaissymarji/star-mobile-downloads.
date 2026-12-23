@@ -28,10 +28,10 @@
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
-        <p>The v60.9.9 launcher improves PayPal checkout error reporting. The one-time $5 VIN token and $50 unlimited 72-hour pass are available through the Star Mobile Auto PayPal business account; Read CEM VIN remains free before purchase. P1 can read a live VIN through the ESP or a selected J2534 adapter; on one bench P1 CEM, four ESP reads and a two-pass Autel V200 read succeeded. P2 live VIN reading is not yet bench tested. Each successful $5 purchase adds one lifetime VIN token to the V200 account; a $50 pass gives unlimited VINs for 72 hours. Manual VIN entry remains available when a live read cannot be verified. The P3 search window includes Arm, Resume and Safe/Fast/Turbo speed controls. The bundled ESP firmware is unchanged from v60.9.8; other CEM variants still need validation.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.9/VolvoSuite_v60_9_9_Payment_Status_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.9 installer</a></div>
-        <!-- Publication gate: replace this placeholder with the SHA-256 of the final v60.9.9 installer. -->
-        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">4b2227c909f8e64cfe248b90266e0426d345b6caf9835e1665c823ac64c65585</code></p>
+        <p>The v60.9.10 launcher shows purchased, used and available VIN tokens after a verified account check. Each completed $5 payment adds one lifetime VIN token to the V200 account; a $50 pass gives unlimited VINs for 72 hours. The Star Mobile Auto PayPal business account receives software payments. Read CEM VIN remains free before purchase. P1 can read a live VIN through the ESP or a selected J2534 adapter; on one bench P1 CEM, four ESP reads and a two-pass Autel V200 read succeeded. P2 live VIN reading is not yet bench tested. Manual VIN entry remains available when a live read cannot be verified. The P3 search window includes Arm, Resume and Safe/Fast/Turbo speed controls. The bundled ESP firmware is unchanged from v60.9.8; other CEM variants still need validation.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.10/VolvoSuite_v60_9_10_Payment_Status_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.10 installer</a></div>
+        <!-- Publication gate: replace with the SHA-256 of the final v60.9.10 installer. -->
+        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">c9e17b3c4046e707393d9a05ec7c31cdfe783ef06f2aee1be0de86f1744dd183</code></p>
         <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers.</p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
@@ -138,7 +138,8 @@
     ['star-mobile-downloads','volvosuite-v60.9.5','VolvoSuite_v60_9_5_P3_Unified_Setup.exe'],
     ['star-mobile-downloads','volvosuite-v60.9.6','VolvoSuite_v60_9_6_Update_Check_Setup.exe'],
     ['star-mobile-downloads','volvosuite-v60.9.8','VolvoSuite_v60_9_8_P3_Recovery_Setup.exe'],
-    ['star-mobile-downloads','volvosuite-v60.9.9','VolvoSuite_v60_9_9_Payment_Status_Setup.exe']
+    ['star-mobile-downloads','volvosuite-v60.9.9','VolvoSuite_v60_9_9_Payment_Status_Setup.exe'],
+    ['star-mobile-downloads','volvosuite-v60.9.10','VolvoSuite_v60_9_10_Payment_Status_Setup.exe']
   ];
   Promise.all(downloads.map(([repo,tag,name])=>
     fetch('https://api.github.com/repos/kaissymarji/'+repo+'/releases/tags/'+tag,
