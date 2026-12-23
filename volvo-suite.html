@@ -118,8 +118,8 @@
             <label>ZIP code<input name="zip" autocomplete="postal-code" required pattern="[0-9]{5}(?:-[0-9]{4})?"></label>
           </div>
           <label class="check"><input type="checkbox" name="terms" required><span>I understand this is a $500 full-price US pre-order, the estimated shipping time and delayed-shipment/refund process, and that the separate Volvo Suite software pass is not included.</span></label>
-          <button type="submit" id="hardwareButton" disabled>Checkout updating</button>
-          <p class="status" id="hardwareStatus" role="status" aria-live="polite">Hardware pre-order checkout is updating to the business PayPal account.</p>
+          <button type="submit" id="hardwareButton" disabled>Checking checkout…</button>
+          <p class="status" id="hardwareStatus" role="status" aria-live="polite">Checking the $500 Star Mobile Auto PayPal checkout.</p>
         </form>
       </section>
     </div>
@@ -235,8 +235,6 @@
   const form=document.getElementById('hardwareForm');
   const button=document.getElementById('hardwareButton');
   const status=document.getElementById('hardwareStatus');
-  const checkoutPaused=true;
-  if(checkoutPaused){button.disabled=true;button.textContent='Checkout updating';return;}
   let checkoutKey=null;
   form.addEventListener('input',()=>{checkoutKey=null;});
   fetch(origin+'/suite/api/hardware-status',{cache:'no-store'}).then(r=>r.json()).then(data=>{
