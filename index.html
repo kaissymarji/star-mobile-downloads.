@@ -742,25 +742,25 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <button class="filter" data-filter="bmw" aria-pressed="false" type="button">BMW</button>
 </div></div>
 <div class="software-grid">
-<article class="appcard product-card" id="volvoSuiteUniversalCard" data-platform="windows" data-family="v200 eeprom" data-paid="true" data-search="volvo suite v60.9.3 p3 memory backup setup exe windows locksmith cem security pin recovery verification microcontroller eeprom flash dump p1 p2 p3 esp32-s3 j2534 v200 $5 single vin lifetime $50 unlimited" aria-labelledby="volvoSuiteUniversalTitle">
+<article class="appcard product-card" id="volvoSuiteUniversalCard" data-platform="windows" data-family="v200 eeprom" data-paid="true" data-search="volvo suite v60.9.8 p3 esp vin recovery setup exe windows locksmith cem security pin search eeprom flash backup p1 p2 p3 esp32-s3 j2534 v200 $5 single vin lifetime $50 unlimited" aria-labelledby="volvoSuiteUniversalTitle">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · ONE EXE</div><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
-<h2 class="app-name" id="volvoSuiteUniversalTitle">VolvoSuite v60.9.3 · P3 Memory Backup</h2>
+<h2 class="app-name" id="volvoSuiteUniversalTitle">VolvoSuite v60.9.8 · P1/P2/P3 VIN Access</h2>
 <p class="app-desc"><b>For locksmith work:</b> Recover or verify supported Volvo CEM security PINs, then save read-only microcontroller EEPROM/flash dumps for authorized module service.</p>
 <div class="card-spec">
 <p class="app-desc"><b>Capabilities:</b> P1 memory capture; P2/P3 ESP PIN search; Delphi R32C P3 J2534 E², DataFlash, and confirmed R5F64524 ProgramFlash read with a local Save dialog; CEM identification and ESP firmware tools.</p>
 <p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN; P2 bench J2534 with an installed 32-bit vendor CAN driver.</p>
-<p class="app-desc"><b>Access:</b> $5 USD one-time lifetime pass for one VIN, or $50 USD one-time unlimited VINs for 72 hours. Both require a confirmed V200 account.</p>
-<p class="app-desc">The installer includes the P3 backup reader. Existing v60.9.2 users need to run this installer once; future update checks appear in the app.</p>
+<p class="app-desc"><b>Access:</b> Each $5 USD purchase adds one lifetime VIN token, or choose a $50 USD one-time unlimited 72-hour pass. Both require a confirmed V200 account.</p>
+<p class="app-desc">The installer includes the P3 backup reader and v60.9.8 ESP firmware. Read CEM VIN is available before binding a paid VIN; P1 offers an ESP read or J2534 fallback, with manual entry if a live read fails. The P3 window clarifies Arm and Resume, lets you set speed before Arm or while stopped, and retries one silent VIN failure on Start. Existing updater-enabled installations can check for this signed release when the app opens.</p>
 </div>
 <details class="product-details"><summary>Capabilities and coverage</summary>
 <p class="app-desc"><b>P1:</b> ESP PIN search and known-PIN unlock; supported right-MCU EEPROM and full-flash reads with dual-read SHA-256. P1 search is experimental, and some backups are not clone-ready.</p>
 <p class="app-desc"><b>P2:</b> Full PIN search through ESP32-S3 with progress and checkpoints. The bench J2534 helper identifies the CEM and verifies a known PIN; it does not perform full PIN search.</p>
 <p class="app-desc"><b>P3:</b> ESP VIN-bound PIN search, live monitoring and retest. In the installed J2534 reader, read the live VIN, manually enter or reuse a found PIN with Verify PIN, then open read-only E², DataFlash, or R5F64524 768 KiB ProgramFlash backup with a user-selected save path.</p>
 <p class="app-desc"><b>Dump and device tools:</b> CEM Service Center checks local dumps, shows hex data and exports hash-checked copies. ESP tools include firmware updating and board/CAN controls.</p>
-<p class="app-desc"><b>Limits:</b> Coverage depends on the CEM and firmware. Key programming, cloning, module writes and a complete early P2 28F400 OBD dump are not claimed. The bundled prebuilt ESP firmware is v60.1; new v60.9.2 runtime firmware features require a source build with ESP-IDF v5.x.</p>
+<p class="app-desc"><b>Limits:</b> Coverage depends on the CEM and firmware. On one bench P1 CEM, four ESP VIN reads and a two-pass J2534/V200 read succeeded. The P3 VIN retry was bench tested on one Delphi CEM. P2 live VIN reading and other variants need validation. Each new ESP firmware version clears saved VIN, PIN and search data on that ESP while paid access remains with the V200 account. Key programming, cloning, module writes and a complete early P2 28F400 OBD dump are not claimed.</p>
 </details>
-<div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub installer downloads across v60.9.2 and v60.9.3</div>
-<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.3/VolvoSuite_v60_9_3_P3_Backup_Setup.exe">Download Setup EXE</a></div>
+<div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers</div>
+<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.8/VolvoSuite_v60_9_8_P3_Recovery_Setup.exe">Download Setup EXE</a></div>
 <a class="app-desc" href="volvo-suite.html#downloads">Installer details and SHA-256 ↗</a>
 </article>
 <article class="appcard product-card" id="windowsFeatured" data-platform="windows" data-family="bmw windows" data-paid="true" data-search="winkfp bmw k+d-can kdcan programming ecu flashing exe" aria-labelledby="winkfpTitle">
@@ -1185,15 +1185,26 @@ async function reload(){
      if(page.length<100)break;
    }
    apps=releases.filter(r=>!r.draft).flatMap(r=>(r.assets||[]).filter(a=>(/\.apk$/i.test(a.name)||(a.name.toLowerCase().includes("winkfp2026")&&a.name.toLowerCase().endsWith(".exe")))&&a.state==="uploaded"&&a.name!=="V200_Fiat500_BCM_FI3_v5_4.apk").map(asset=>({asset,release:r,family:family(asset.name),count:Number(asset.download_count||0),url:asset.browser_download_url})));
-   const oldVolvoAsset = releases.find(r => !r.draft && r.tag_name === "volvosuite-v60.9.2")?.assets?.find(a => a.name === "VolvoSuite_v60_9_2_VIN_Pass_Private_Delivery_Setup.exe" && a.state === "uploaded");
-   const newVolvoResponse = await fetch("https://api.github.com/repos/kaissymarji/star-mobile-downloads/releases/tags/volvosuite-v60.9.3",
-     {headers:{"Accept":"application/vnd.github+json"},cache:"no-store"}).catch(()=>null);
-   const newVolvoRelease = newVolvoResponse?.ok ? await newVolvoResponse.json() : null;
-   const newVolvoAsset = newVolvoRelease?.assets?.find(a => a.name === "VolvoSuite_v60_9_3_P3_Backup_Setup.exe" && a.state === "uploaded");
+   const volvoSpecs = [
+     ['star-mobile-downloads.','volvosuite-v60.9.2','VolvoSuite_v60_9_2_VIN_Pass_Private_Delivery_Setup.exe'],
+     ['star-mobile-downloads','volvosuite-v60.9.3','VolvoSuite_v60_9_3_P3_Backup_Setup.exe'],
+     ['star-mobile-downloads','volvosuite-v60.9.4','VolvoSuite_v60_9_4_Launcher_Arm_Setup.exe'],
+     ['star-mobile-downloads','volvosuite-v60.9.5','VolvoSuite_v60_9_5_P3_Unified_Setup.exe'],
+     ['star-mobile-downloads','volvosuite-v60.9.6','VolvoSuite_v60_9_6_Update_Check_Setup.exe'],
+     ['star-mobile-downloads','volvosuite-v60.9.8','VolvoSuite_v60_9_8_P3_Recovery_Setup.exe']
+   ];
+   const volvoCounts = await Promise.all(volvoSpecs.map(async ([repo,tag,name]) => {
+     const release = repo.endsWith('.') ? releases.find(r => !r.draft && r.tag_name === tag) :
+       await fetch('https://api.github.com/repos/kaissymarji/'+repo+'/releases/tags/'+tag,
+         {headers:{"Accept":"application/vnd.github+json"},cache:"no-store"})
+         .then(response => response.ok ? response.json() : null).catch(() => null);
+     const count = release?.assets?.find(asset => asset.name === name && asset.state === "uploaded")?.download_count;
+     return Number.isSafeInteger(count) && count >= 0 ? count : null;
+   }));
    const volvoSetupCount = $("volvoSuiteDownloads");
-   const knownVolvoAssets = [oldVolvoAsset,newVolvoAsset].filter(a => Number.isSafeInteger(a?.download_count) && a.download_count >= 0);
-   if (volvoSetupCount) volvoSetupCount.textContent = knownVolvoAssets.length ?
-     format(knownVolvoAssets.reduce((sum,a) => sum + a.download_count, 0)) : "Unavailable";
+   const knownVolvoCounts = volvoCounts.filter(count => count !== null);
+   if (volvoSetupCount) volvoSetupCount.textContent = knownVolvoCounts.length ?
+     format(knownVolvoCounts.reduce((sum,count) => sum + count, 0)) : "Unavailable";
    const oemAsset = apps.find(app => app.url === oemDownloadUrl)?.asset;
    if (Number.isSafeInteger(oemAsset?.download_count) && oemAsset.download_count >= 0) {
      oemCount.textContent = format(oemAsset.download_count);
