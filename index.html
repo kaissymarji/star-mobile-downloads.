@@ -133,6 +133,7 @@ main{padding-bottom:24px}
 .app-actions{display:flex;align-items:stretch;flex-direction:column;gap:5px}
 .download-btn{display:flex;justify-content:center;align-items:center;gap:6px;background:linear-gradient(120deg,#23eff1,#32dce0);color:#001c25;border-radius:9px;padding:8px 9px;min-height:36px;font-size:13px;font-weight:900}
 .download-btn:hover{background:#b2ffff}
+.checkout-paused,.checkout-paused:hover{opacity:.6;pointer-events:none;cursor:default}
 .dl-count{display:flex;align-items:center;justify-content:center;gap:6px;color:#b1cadb;font-size:11px;font-variant-numeric:tabular-nums}
 .empty{padding:24px;border:1px dashed #396276;border-radius:11px;text-align:center;color:#adc6d6}
 .catalog-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:#a4c1d2}
@@ -750,7 +751,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <p class="app-desc"><b>Capabilities:</b> P1 memory capture; P2/P3 ESP PIN search; Delphi R32C P3 J2534 E², DataFlash, and confirmed R5F64524 ProgramFlash read with a local Save dialog; CEM identification and ESP firmware tools.</p>
 <p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN; P2 bench J2534 with an installed 32-bit vendor CAN driver.</p>
 <p class="app-desc"><b>Access:</b> Each $5 USD purchase adds one lifetime VIN token, or choose a $50 USD one-time unlimited 72-hour pass. Both require a confirmed V200 account.</p>
-<p class="app-desc">The installer includes the v60.9.9 launcher, P3 backup reader and unchanged v60.9.8 ESP firmware. Read CEM VIN remains available before binding paid access. P1 offers ESP and J2534 reads; manual entry remains available. New PayPal purchases are temporarily unavailable; existing passes and free VIN reads still work. The launcher now explains specific checkout errors instead of showing a generic failure. Existing updater-enabled installations can check for this signed release when the app opens.</p>
+<p class="app-desc">The installer includes the v60.9.9 launcher, P3 backup reader and unchanged v60.9.8 ESP firmware. Read CEM VIN remains available before binding paid access. P1 offers ESP and J2534 reads; manual entry remains available. The $5 VIN token and $50 unlimited 72-hour pass are available through the Star Mobile Auto PayPal business account. The launcher explains specific checkout errors instead of showing a generic failure. Existing updater-enabled installations can check for this signed release when the app opens.</p>
 </div>
 <details class="product-details"><summary>Capabilities and coverage</summary>
 <p class="app-desc"><b>P1:</b> ESP PIN search and known-PIN unlock; supported right-MCU EEPROM and full-flash reads with dual-read SHA-256. P1 search is experimental, and some backups are not clone-ready.</p>
@@ -800,7 +801,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <p class="app-desc">Subaru J2534 flasher and calibration files.</p>
 <div class="card-meta"><strong>$100 USD</strong> · 2.73 GB ISO</div>
 <details class="product-details"><summary>Download &amp; delivery</summary><p>After PayPal verifies your payment, your ISO download link appears. Keep your PayPal receipt to recover the download later.</p></details>
-<a id="j2534IsoCheckoutLink" class="download-btn" href="https://j2534-iso-fulfillment.kaissymarji.workers.dev/checkout" aria-label="Buy J2534 July 2024 ISO for $100 with PayPal">PayPal · $100</a>
+<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
 <div class="delivery-help"><a href="https://j2534-iso-fulfillment.kaissymarji.workers.dev/recover">Already paid? Get your ISO</a><small>Use your PayPal transaction ID and purchase email.</small></div>
 </article>
 <article class="appcard product-card paid-card" id="frm3-jlr-bcm" data-platform="windows" data-family="bmw eeprom" data-paid="true" data-search="frm3 jlr jaguar land rover bcm recovery sdd d-flash eeprom repair windows zip" aria-labelledby="frm3JlrBcmTitle">
@@ -809,7 +810,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <div class="card-spec"><p class="app-desc"><b>Does:</b> FRM3 &amp; Jaguar BCM EEPROM repair</p><p class="app-desc interface-spec"><b>Interface:</b> None · offline file repair</p><p class="app-desc"><b>Input:</b> 32 KB D-Flash dump</p></div>
 <div class="card-meta"><strong>$100.00</strong> · <span id="frm3JlrBcmDownloadCount" aria-live="polite">—</span> verified downloads</div>
 <details class="product-details"><summary>Details &amp; delivery</summary><p>Windows 64-bit ZIP: reconstructs supported EEPROM images from 32 KB D-Flash; Jaguar BCM Recovery adds SDD preparation for supported Jaguar BCMs.</p><p id="frm3JlrBcmPurchaseNote">After PayPal confirms payment, the ZIP downloads in the same browser. Executables are unsigned; Chrome may flag the ZIP.</p></details>
-<a class="download-btn" href="https://frm3-bcm-fulfillment.kaissymarji.workers.dev/checkout">PayPal · $100</a>
+<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
 </article>
 <article class="appcard product-card paid-card" id="bosch-vin-change" data-platform="windows android" data-family="eeprom" data-paid="true" data-search="bosch vin change bmw edc17cp09 med17.5 med17.8.31 med17.9.7 me17.5.6 mev17.2.2 mevd17.2.g windows android exe apk checksum" aria-labelledby="boschVinChangeTitle">
 <div class="card-label">WINDOWS + ANDROID · PAID</div>
@@ -818,7 +819,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <div class="card-meta"><strong>$25.00</strong> · Windows v1.6 / Android v1.0</div>
 <div class="card-meta"><strong id="boschCheckoutClicks" aria-live="polite">—</strong> checkout clicks <span title="Clicks only, not sales or downloads">ⓘ</span></div>
 <details class="product-details"><summary>Compatibility &amp; delivery</summary><p>Windows 64-bit and Android 8+. Hex/ASCII previews and CS1/CS2 updates on supported records: BMW EDC17CP09, MED17.5, MED17.8.31, MED17.9.7, ME17.5.6, MEV17.2.2, MEVD17.2.G.</p><p id="boschVinChangePurchaseNote">One $25 payment includes both platforms. Both download links appear after payment. Google Drive may also send sharing invitations. Sign in to Drive with the Google account for your PayPal email.</p><p>Checkout clicks tracked since November 22, 2026; not completed purchases or file downloads.</p></details>
-<a id="boschCheckoutLink" class="download-btn" href="https://bosch-vin-change-fulfillment.kaissymarji.workers.dev/checkout">PayPal · $25</a>
+<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
 <div id="boschDeliveryHelp" class="delivery-help"><a href="https://bosch-vin-change-fulfillment.kaissymarji.workers.dev/recover">Already paid? Get your downloads</a><small>Use your PayPal transaction ID and purchase email. Do not pay again. Need help? <a href="sms:+19252789301">Text 925-278-9301</a>.</small></div>
 </article>
 <article class="appcard product-card paid-card" id="volvo-p3-v200-pin-finder" data-platform="windows android" data-family="eeprom" data-paid="true" data-search="volvo p3 delphi cem pin finder autel v200 windows android can paypal" aria-labelledby="volvoP3V200Title">
@@ -834,7 +835,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
     <p>Windows was bench tested on one Delphi P3 CEM, part 31254838 AC. Other CEM variants are unverified. Android built and passed package/signature checks, but direct phone-to-V200 operation has not been bench tested.</p>
     <p>The 8 KiB EEPROM reader accepts a valid detected VIN after its PIN is verified on the connected CEM. Each read segment and resume checks that VIN again. Other CEM hardware and firmware variants remain untested. A verified PayPal payment starts the private bundle download; keep the transaction ID and purchase email for receipt recovery. GPL-covered software may be redistributed under its license.</p>
   </details>
-  <a class="download-btn" href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/p3-v200/checkout" aria-label="Buy Volvo P3 V200 CEM PIN Finder Windows and Android bundle for $100 with PayPal">PayPal · $100</a>
+  <span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
   <div class="delivery-help"><a href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/p3-v200/recover">Already paid? Get your bundle</a><small>Use your PayPal transaction ID and purchase email. Do not pay twice.</small></div>
 </article>
 <article class="appcard product-card paid-card" id="fiat-bcm-v200-suite" data-platform="windows" data-family="eeprom" data-paid="true" data-search="fiat bcm v200 suite r5 fi3 70f3632 70f3633 vin editor m95128 8gmcc1 8gmcc2 ecu sync paypal" aria-labelledby="fiatBcmV200SuiteTitle">
@@ -850,7 +851,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
     <p>Live functions depend on the exact BCM firmware/profile; the MCU family alone does not guarantee support. The offline editor requires a complete supported 16 KiB M95128 dump and creates a modified BIN—it does not physically write the external EEPROM through V200.</p>
     <p>The Windows application is unsigned and may trigger Microsoft SmartScreen. Keep an untouched backup and verify every generated file before programming.</p>
   </details>
-  <a class="download-btn" href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/fiat/checkout" aria-label="Buy Fiat BCM V200 Suite R5 for $100 with PayPal">PayPal · $100</a>
+  <span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
   <div class="delivery-help"><a href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/fiat/recover">Already paid? Get your bundle</a><small>Use your PayPal transaction ID and purchase email. Do not pay twice.</small></div>
 </article>
 <article class="appcard product-card paid-card" id="km100SpecialTools" data-platform="windows" data-family="flasher" data-paid="true" data-search="med9.1 ecu flasher windows pc vag paypal autel maxivci v200 j2534 passthru" aria-labelledby="km100Title">
@@ -859,15 +860,15 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <div class="card-spec"><p class="app-desc"><b>Does:</b> MED9.1 ECU flashing · preview build</p><p class="app-desc interface-spec"><b>Interface:</b> Autel MaxiVCI V200 / J2534 PassThru (preview)</p></div>
 <div class="card-meta"><strong>$25.00</strong> · PayPal checkout</div>
 <details class="product-details"><summary>Interface requirements &amp; delivery</summary><p>Designed for the Autel MaxiVCI V200 and selectable Windows J2534 PassThru drivers. V200 driver open/close was tested; full ECU reads and writes and other adapter models are not verified. Confirm compatibility before purchasing.</p><p>Keep your PayPal receipt. After-payment download redirect still needs a completed purchase test.</p><a href="km100-special-tools.html">View flasher details ↗</a></details>
-<a class="download-btn" href="https://www.paypal.com/ncp/payment/MPWUNM58GEEV8" target="_blank" rel="noopener noreferrer">PayPal · $25 ↗</a>
+<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
 </article>
 <article class="appcard product-card paid-card" id="me7-flasher" data-platform="windows" data-family="flasher" data-paid="true" data-search="me7.1 me7.1.1 me7.5 ecu flasher windows pc vag paypal j2534 passthru k-line autel v200" aria-labelledby="me7Title">
 <div class="card-label">WINDOWS · PAID</div>
 <h2 class="app-name" id="me7Title">ME7.1 / 7.1.1 / 7.5 Flasher</h2>
 <div class="card-spec"><p class="app-desc"><b>Does:</b> Bosch ME7.1 / 7.1.1 / 7.5 flashing</p><p class="app-desc interface-spec"><b>Interface:</b> J2534 PassThru · adapter compatibility unverified</p></div>
-<div class="card-meta">Price shown at PayPal checkout</div>
+<div class="card-meta"><strong>$25 USD</strong> · checkout updating</div>
 <details class="product-details"><summary>Interface requirements &amp; delivery</summary><p>Intended for a Windows J2534 PassThru interface supporting the ECU communication protocol (K-Line where required). Autel V200 is an intended adapter, not a confirmed flashing interface for this build. No specific adapter has verified full flashing support. Confirm compatibility before purchasing.</p><p>Keep your PayPal receipt. After-payment download redirect still needs a completed purchase test.</p><a href="km100-special-tools.html">View flasher details ↗</a></details>
-<a class="download-btn" href="https://www.paypal.com/ncp/payment/GZAVP89LSPZB8" target="_blank" rel="noopener noreferrer">PayPal checkout ↗</a>
+<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
 </article>
 <div id="noResults" class="empty" hidden>No software matches this filter or search.</div>
 </div>
