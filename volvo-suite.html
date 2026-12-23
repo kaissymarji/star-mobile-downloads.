@@ -28,10 +28,10 @@
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
-        <p>The v60.9.3 installer includes the P3 Delphi R32C backup reader. Read the live CEM VIN, select Verify PIN to enter a 10-digit PIN manually or use a PIN found by the reader, then choose Back up CEM memory. Confirm the MCU and save external E², DataFlash, or R5F64524 ProgramFlash to a local path you select. Your existing $5 VIN or $50 unlimited pass still applies. If you use v60.9.2, run this installer once to add the reader; later releases can be checked from the app.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.3/VolvoSuite_v60_9_3_P3_Backup_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.3 installer</a></div>
-        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">c52532019f4480c6a542e7822c305f2e8ccd258c59eeb5a7d5a0839c50654ef7</code></p>
-        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across v60.9.2 and v60.9.3 installers.</p>
+        <p>The v60.9.4 installer includes the P3 Delphi R32C backup reader and an Arm control for P3 ESP searches. Read the live CEM VIN, select Verify PIN to enter a 10-digit PIN manually or use a PIN found by the reader, then choose Back up CEM memory. Confirm the MCU and save external E², DataFlash, or R5F64524 ProgramFlash to a local path you select. Your existing $5 VIN or $50 unlimited pass still applies. If you use v60.9.2, run this installer once to add the reader; later releases can be checked from the app.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.4/VolvoSuite_v60_9_4_Launcher_Arm_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.4 installer</a></div>
+        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">f0c56cc3e0a7ba4e1b04263cc7d9c4e3b0f5475a2844b6f2ea9d134a8d0e5db4</code></p>
+        <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across v60.9.2, v60.9.3, and v60.9.4 installers.</p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
           <p>Use the hardware-only kit to prepare your own bench electronics and print a matching tray and removable cover. The ZIP contains the parts list, illustrated assembly guide, board diagrams and six ready-to-print STL files. Software and supported updates are separate.</p>
@@ -134,7 +134,8 @@
   const output=document.getElementById('volvoSuiteDownloads');
   const downloads=[
     ['star-mobile-downloads.','volvosuite-v60.9.2','VolvoSuite_v60_9_2_VIN_Pass_Private_Delivery_Setup.exe'],
-    ['star-mobile-downloads','volvosuite-v60.9.3','VolvoSuite_v60_9_3_P3_Backup_Setup.exe']
+    ['star-mobile-downloads','volvosuite-v60.9.3','VolvoSuite_v60_9_3_P3_Backup_Setup.exe'],
+    ['star-mobile-downloads','volvosuite-v60.9.4','VolvoSuite_v60_9_4_Launcher_Arm_Setup.exe']
   ];
   Promise.all(downloads.map(([repo,tag,name])=>
     fetch('https://api.github.com/repos/kaissymarji/'+repo+'/releases/tags/'+tag,
