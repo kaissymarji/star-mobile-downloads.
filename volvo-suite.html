@@ -28,9 +28,9 @@
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
-        <p>The v60.9.11 installer includes the launcher, updated P1 J2534 reader and its 32-bit Python runtime, replacing an older installed P1 reader during upgrades. P1 J2534 PIN search has pause/resume checkpoints and clearer ranking progress; this release does not increase measured search speed. The launcher shows purchased, used and available VIN tokens after a verified account check. Each completed $5 payment adds one lifetime VIN token to the V200 account; a $50 pass gives unlimited VINs for 72 hours. The Star Mobile Auto PayPal business account receives software payments. Read CEM VIN remains free before purchase. P1 can read a live VIN through the ESP or a selected J2534 adapter; on one bench P1 CEM, four ESP reads and a two-pass Autel V200 read succeeded. P2 live VIN reading is not yet bench tested. Manual VIN entry remains available when a live read cannot be verified. The P3 search window includes Arm, Resume and Safe/Fast/Turbo speed controls. The bundled ESP firmware is unchanged from v60.9.8; other CEM variants still need validation.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.11/VolvoSuite_v60_9_11_P1_Reader_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.11 installer</a></div>
-        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">03d0f2bcebd15d3a8550af608c1142ab9ae90521bd9412794eefd91941cc327e</code></p>
+        <p>The v60.9.13 installer includes the launcher and P1, P2, and P3 tools. Restored the v60.9.2 P1, P2, and P3 reader baseline with repeatable $5 VIN tokens, the $50 72-hour pass, server-verified admin access, and signed updates.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.13/VolvoSuite_v60_9_13_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.13 installer</a></div>
+        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">4b76eec90b9aefd50b822180a45250dcea5c30592feab45a6f94e33bdfc77371</code></p>
         <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers.</p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
@@ -139,7 +139,8 @@
     ['star-mobile-downloads','volvosuite-v60.9.8','VolvoSuite_v60_9_8_P3_Recovery_Setup.exe'],
     ['star-mobile-downloads','volvosuite-v60.9.9','VolvoSuite_v60_9_9_Payment_Status_Setup.exe'],
     ['star-mobile-downloads','volvosuite-v60.9.10','VolvoSuite_v60_9_10_Payment_Status_Setup.exe'],
-    ['star-mobile-downloads','volvosuite-v60.9.11','VolvoSuite_v60_9_11_P1_Reader_Setup.exe']
+    ['star-mobile-downloads','volvosuite-v60.9.11','VolvoSuite_v60_9_11_P1_Reader_Setup.exe'],
+    ['star-mobile-downloads','volvosuite-v60.9.13','VolvoSuite_v60_9_13_Setup.exe']
   ];
   Promise.all(downloads.map(([repo,tag,name])=>
     fetch('https://api.github.com/repos/kaissymarji/'+repo+'/releases/tags/'+tag,
