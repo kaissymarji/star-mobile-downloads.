@@ -760,7 +760,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <p class="app-desc"><b>Dump and device tools:</b> CEM Service Center checks local dumps, shows hex data and exports hash-checked copies. ESP tools include firmware updating and board/CAN controls.</p>
 <p class="app-desc"><b>Limits:</b> Coverage depends on the CEM and firmware. On one bench P1 CEM, four ESP VIN reads and a two-pass J2534/V200 read succeeded. The P3 VIN retry was bench tested on one Delphi CEM. P2 live VIN reading and other variants need validation. Each new ESP firmware version clears saved VIN, PIN and search data on that ESP while paid access remains with the V200 account. Key programming, cloning, module writes and a complete early P2 28F400 OBD dump are not claimed.</p>
 </details>
-<div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers</div>
+<div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers <span id="volvoSuiteDownloadsNote"></span></div>
 <div class="card-meta"><strong id="volvoSuiteAutoUpdates" aria-live="polite">—</strong> Automatic updates completed to v60.9.18</div>
 <div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.18/VolvoSuite_v60_9_18_Setup.exe">Download Setup EXE</a></div>
 <a class="app-desc" href="volvo-suite.html#downloads">Installer details and SHA-256 ↗</a>
@@ -802,7 +802,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <p class="app-desc">Subaru J2534 flasher and calibration files.</p>
 <div class="card-meta"><strong>$100 USD</strong> · 2.73 GB ISO</div>
 <details class="product-details"><summary>Download &amp; delivery</summary><p>After PayPal verifies your payment, your ISO download link appears. Keep your PayPal receipt to recover the download later.</p></details>
-<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
+<a id="j2534IsoCheckoutLink" class="download-btn" href="https://j2534-iso-fulfillment.kaissymarji.workers.dev/checkout" aria-label="Buy J2534 July 2024 ISO for $100 with PayPal">PayPal · $100</a>
 <div class="delivery-help"><a href="https://j2534-iso-fulfillment.kaissymarji.workers.dev/recover">Already paid? Get your ISO</a><small>Use your PayPal transaction ID and purchase email.</small></div>
 </article>
 <article class="appcard product-card paid-card" id="frm3-jlr-bcm" data-platform="windows" data-family="bmw eeprom" data-paid="true" data-search="frm3 jlr jaguar land rover bcm recovery sdd d-flash eeprom repair windows zip" aria-labelledby="frm3JlrBcmTitle">
@@ -811,7 +811,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <div class="card-spec"><p class="app-desc"><b>Does:</b> FRM3 &amp; Jaguar BCM EEPROM repair</p><p class="app-desc interface-spec"><b>Interface:</b> None · offline file repair</p><p class="app-desc"><b>Input:</b> 32 KB D-Flash dump</p></div>
 <div class="card-meta"><strong>$100.00</strong> · <span id="frm3JlrBcmDownloadCount" aria-live="polite">—</span> verified downloads</div>
 <details class="product-details"><summary>Details &amp; delivery</summary><p>Windows 64-bit ZIP: reconstructs supported EEPROM images from 32 KB D-Flash; Jaguar BCM Recovery adds SDD preparation for supported Jaguar BCMs.</p><p id="frm3JlrBcmPurchaseNote">After PayPal confirms payment, the ZIP downloads in the same browser. Executables are unsigned; Chrome may flag the ZIP.</p></details>
-<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
+<a class="download-btn" href="https://frm3-bcm-fulfillment.kaissymarji.workers.dev/checkout">PayPal · $100</a>
 </article>
 <article class="appcard product-card paid-card" id="bosch-vin-change" data-platform="windows android" data-family="eeprom" data-paid="true" data-search="bosch vin change bmw edc17cp09 med17.5 med17.8.31 med17.9.7 me17.5.6 mev17.2.2 mevd17.2.g windows android exe apk checksum" aria-labelledby="boschVinChangeTitle">
 <div class="card-label">WINDOWS + ANDROID · PAID</div>
@@ -820,7 +820,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <div class="card-meta"><strong>$25.00</strong> · Windows v1.6 / Android v1.0</div>
 <div class="card-meta"><strong id="boschCheckoutClicks" aria-live="polite">—</strong> checkout clicks <span title="Clicks only, not sales or downloads">ⓘ</span></div>
 <details class="product-details"><summary>Compatibility &amp; delivery</summary><p>Windows 64-bit and Android 8+. Hex/ASCII previews and CS1/CS2 updates on supported records: BMW EDC17CP09, MED17.5, MED17.8.31, MED17.9.7, ME17.5.6, MEV17.2.2, MEVD17.2.G.</p><p id="boschVinChangePurchaseNote">One $25 payment includes both platforms. Both download links appear after payment. Google Drive may also send sharing invitations. Sign in to Drive with the Google account for your PayPal email.</p><p>Checkout clicks tracked since November 22, 2026; not completed purchases or file downloads.</p></details>
-<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
+<a id="boschCheckoutLink" class="download-btn" href="https://bosch-vin-change-fulfillment.kaissymarji.workers.dev/checkout">PayPal · $25</a>
 <div id="boschDeliveryHelp" class="delivery-help"><a href="https://bosch-vin-change-fulfillment.kaissymarji.workers.dev/recover">Already paid? Get your downloads</a><small>Use your PayPal transaction ID and purchase email. Do not pay again. Need help? <a href="sms:+19252789301">Text 925-278-9301</a>.</small></div>
 </article>
 <article class="appcard product-card paid-card" id="volvo-p3-v200-pin-finder" data-platform="windows android" data-family="eeprom" data-paid="true" data-search="volvo p3 delphi cem pin finder autel v200 windows android can paypal" aria-labelledby="volvoP3V200Title">
@@ -861,15 +861,15 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <div class="card-spec"><p class="app-desc"><b>Does:</b> MED9.1 ECU flashing · preview build</p><p class="app-desc interface-spec"><b>Interface:</b> Autel MaxiVCI V200 / J2534 PassThru (preview)</p></div>
 <div class="card-meta"><strong>$25.00</strong> · PayPal checkout</div>
 <details class="product-details"><summary>Interface requirements &amp; delivery</summary><p>Designed for the Autel MaxiVCI V200 and selectable Windows J2534 PassThru drivers. V200 driver open/close was tested; full ECU reads and writes and other adapter models are not verified. Confirm compatibility before purchasing.</p><p>Keep your PayPal receipt. After-payment download redirect still needs a completed purchase test.</p><a href="km100-special-tools.html">View flasher details ↗</a></details>
-<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
+<a class="download-btn" href="https://www.paypal.com/ncp/payment/MPWUNM58GEEV8" target="_blank" rel="noopener noreferrer">PayPal · $25 ↗</a>
 </article>
 <article class="appcard product-card paid-card" id="me7-flasher" data-platform="windows" data-family="flasher" data-paid="true" data-search="me7.1 me7.1.1 me7.5 ecu flasher windows pc vag paypal j2534 passthru k-line autel v200" aria-labelledby="me7Title">
 <div class="card-label">WINDOWS · PAID</div>
 <h2 class="app-name" id="me7Title">ME7.1 / 7.1.1 / 7.5 Flasher</h2>
 <div class="card-spec"><p class="app-desc"><b>Does:</b> Bosch ME7.1 / 7.1.1 / 7.5 flashing</p><p class="app-desc interface-spec"><b>Interface:</b> J2534 PassThru · adapter compatibility unverified</p></div>
-<div class="card-meta"><strong>$25 USD</strong> · checkout updating</div>
+<div class="card-meta"><strong>$25 USD</strong> · PayPal checkout</div>
 <details class="product-details"><summary>Interface requirements &amp; delivery</summary><p>Intended for a Windows J2534 PassThru interface supporting the ECU communication protocol (K-Line where required). Autel V200 is an intended adapter, not a confirmed flashing interface for this build. No specific adapter has verified full flashing support. Confirm compatibility before purchasing.</p><p>Keep your PayPal receipt. After-payment download redirect still needs a completed purchase test.</p><a href="km100-special-tools.html">View flasher details ↗</a></details>
-<span class="download-btn checkout-paused" aria-disabled="true">Checkout updating</span>
+<a class="download-btn" href="https://www.paypal.com/ncp/payment/GZAVP89LSPZB8" target="_blank" rel="noopener noreferrer">PayPal checkout ↗</a>
 </article>
 <div id="noResults" class="empty" hidden>No software matches this filter or search.</div>
 </div>
@@ -1175,8 +1175,15 @@ function render(){
   return '<article class="appcard release-card"><div class="card-label">'+(a.family==="windows"?"WINDOWS · $5":"ANDROID · FREE")+(latest?"":" · ARCHIVE")+'</div><h3 class="app-name">'+safe(a.title)+'</h3><div class="card-spec"><p class="app-desc"><b>Does:</b> '+safe(subtitle)+'</p><p class="app-desc interface-spec"><b>'+safe(hardwareLabel)+':</b> '+safe(hardware)+'</p></div>'+(a.family==="windows"?'<p class="app-desc">Sign in and pay $5 inside the software.</p>':'')+'<div class="card-meta"><strong>'+safe(version(a))+'</strong> · '+format(a.count)+' downloads</div><details class="product-details"><summary>Hardware &amp; upload date</summary><p>'+devices.map(safe).join(" · ")+'</p><p><time'+(valid?' datetime="'+safe(date)+'"':'')+'>'+safe(dateLabel)+'</time></p></details><a class="download-btn" href="'+safe(a.url)+'">Download '+(a.family==="windows"?"EXE":"APK")+'</a></article>';
  }).join("");
 }
+const VOLVO_DOWNLOAD_SNAPSHOT = {count:60, asOf:'Dec 24, 2026, 10:12 UTC'};
+function showVolvoDownloadCount(count, live){
+ const output=$("volvoSuiteDownloads"), note=$("volvoSuiteDownloadsNote");
+ if(output) output.textContent=count.toLocaleString('en-US');
+ if(note) note.textContent=live?'(live)':'(as of '+VOLVO_DOWNLOAD_SNAPSHOT.asOf+'; live count temporarily unavailable)';
+}
 async function reload(){
  $("refresh").disabled=true;$("statusText").textContent="Checking GitHub Releases…";
+ showVolvoDownloadCount(VOLVO_DOWNLOAD_SNAPSHOT.count,false);
  try{
    let releases=[];
    for(let p=1;p<=5;p++){
@@ -1204,18 +1211,24 @@ async function reload(){
       ['star-mobile-downloads','volvosuite-v60.9.17','VolvoSuite_v60_9_17_Setup.exe'],
       ['star-mobile-downloads','volvosuite-v60.9.18','VolvoSuite_v60_9_18_Setup.exe']
    ];
-   const volvoCounts = await Promise.all(volvoSpecs.map(async ([repo,tag,name]) => {
-     const release = repo.endsWith('.') ? releases.find(r => !r.draft && r.tag_name === tag) :
-       await fetch('https://api.github.com/repos/kaissymarji/'+repo+'/releases/tags/'+tag,
-         {headers:{"Accept":"application/vnd.github+json"},cache:"no-store"})
-         .then(response => response.ok ? response.json() : null).catch(() => null);
-     const count = release?.assets?.find(asset => asset.name === name && asset.state === "uploaded")?.download_count;
-     return Number.isSafeInteger(count) && count >= 0 ? count : null;
-   }));
-   const volvoSetupCount = $("volvoSuiteDownloads");
-   const knownVolvoCounts = volvoCounts.filter(count => count !== null);
-   if (volvoSetupCount) volvoSetupCount.textContent = knownVolvoCounts.length ?
-     format(knownVolvoCounts.reduce((sum,count) => sum + count, 0)) : "Unavailable";
+   try{
+   const currentResponse=await fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads/releases?per_page=100',
+     {headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+   if(!currentResponse.ok)throw Error('GitHub installer count HTTP '+currentResponse.status);
+   const currentReleases=await currentResponse.json();
+   if(!Array.isArray(currentReleases))throw Error('Invalid installer release feed');
+   const byRepo={'star-mobile-downloads.':releases,'star-mobile-downloads':currentReleases};
+   let volvoTotal=0;
+   for(const [repo,tag,name] of volvoSpecs){
+     const release=byRepo[repo].find(item=>!item.draft&&item.tag_name===tag);
+     const count=release?.assets?.find(asset=>asset.name===name&&asset.state==='uploaded')?.download_count;
+     if(!Number.isSafeInteger(count)||count<0)throw Error('Incomplete Volvo installer counts');
+     volvoTotal+=count;
+   }
+   showVolvoDownloadCount(volvoTotal,true);
+   }catch(_){
+     showVolvoDownloadCount(VOLVO_DOWNLOAD_SNAPSHOT.count,false);
+   }
    const oemAsset = apps.find(app => app.url === oemDownloadUrl)?.asset;
    if (Number.isSafeInteger(oemAsset?.download_count) && oemAsset.download_count >= 0) {
      oemCount.textContent = format(oemAsset.download_count);
@@ -1244,7 +1257,6 @@ async function reload(){
  }catch(err){
    if (!oemStatus.textContent) oemStatus.textContent = " · last known";
    if(!loaded&&$("winkfpDownloads"))$("winkfpDownloads").textContent="Unavailable";
-   if(!loaded&&$("volvoSuiteDownloads"))$("volvoSuiteDownloads").textContent="Unavailable";
    $("statusText").textContent=loaded?"Could not refresh — showing previously loaded releases.":"GitHub is temporarily unavailable. Please refresh.";
  }finally{$("refresh").disabled=false;render();}
 }
