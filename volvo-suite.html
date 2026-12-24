@@ -28,9 +28,9 @@
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
-        <p>The v60.9.16 installer includes the launcher and P1, P2, and P3 tools, plus an early Delphi P3 J2534 PIN-search bench preview. A successful PIN on that variant has not yet been verified. ESP firmware is unchanged.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.16/VolvoSuite_v60_9_16_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.16 installer</a></div>
-        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">686446b0009f584f96afe6082fdfc2777cdc5af66512f53a662cb50622bb6672</code></p>
+        <p>The v60.9.17 installer includes the launcher and P1, P2, and P3 tools, restored P1 J2534 adaptive ranking with pause/resume, and an early Delphi P3 J2534 PIN-search bench preview. A successful PIN on that P3 variant has not yet been verified. ESP firmware is unchanged.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.17/VolvoSuite_v60_9_17_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.17 installer</a></div>
+        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">162dc8dd7641718d2e175cf80b1a58085ea5c1915a2a99bdd8d9b6a0b118ed84</code></p>
         <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers.</p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
@@ -143,7 +143,8 @@
     ['star-mobile-downloads','volvosuite-v60.9.13','VolvoSuite_v60_9_13_Setup.exe'],
     ['star-mobile-downloads','volvosuite-v60.9.14','VolvoSuite_v60_9_14_Setup.exe'],
     ['star-mobile-downloads','volvosuite-v60.9.15','VolvoSuite_v60_9_15_Setup.exe'],
-    ['star-mobile-downloads','volvosuite-v60.9.16','VolvoSuite_v60_9_16_Setup.exe']
+    ['star-mobile-downloads','volvosuite-v60.9.16','VolvoSuite_v60_9_16_Setup.exe'],
+     ['star-mobile-downloads','volvosuite-v60.9.17','VolvoSuite_v60_9_17_Setup.exe']
   ];
   Promise.all(downloads.map(([repo,tag,name])=>
     fetch('https://api.github.com/repos/kaissymarji/'+repo+'/releases/tags/'+tag,
