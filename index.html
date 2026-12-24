@@ -743,15 +743,15 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <button class="filter" data-filter="bmw" aria-pressed="false" type="button">BMW</button>
 </div></div>
 <div class="software-grid">
-<article class="appcard product-card" id="volvoSuiteUniversalCard" data-platform="windows" data-family="v200 eeprom" data-paid="true" data-search="volvo suite v60.9.14 p1 j2534 pause resume checkpoint p3 esp vin recovery setup exe windows locksmith cem security pin search eeprom flash backup p1 p2 p3 esp32-s3 j2534 v200 $5 vin tokens lifetime $50 unlimited" aria-labelledby="volvoSuiteUniversalTitle">
+<article class="appcard product-card" id="volvoSuiteUniversalCard" data-platform="windows" data-family="v200 eeprom" data-paid="true" data-search="volvo suite v60.9.15 p1 j2534 pause resume checkpoint p3 esp vin recovery setup exe windows locksmith cem security pin search eeprom flash backup p1 p2 p3 esp32-s3 j2534 v200 $5 vin tokens lifetime $50 unlimited" aria-labelledby="volvoSuiteUniversalTitle">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · ONE EXE</div><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
-<h2 class="app-name" id="volvoSuiteUniversalTitle">VolvoSuite v60.9.14 · P1/P2/P3 VIN Access</h2>
+<h2 class="app-name" id="volvoSuiteUniversalTitle">VolvoSuite v60.9.15 · P1/P2/P3 VIN Access</h2>
 <p class="app-desc"><b>For locksmith work:</b> Recover or verify supported Volvo CEM security PINs, then save read-only microcontroller EEPROM/flash dumps for authorized module service.</p>
 <div class="card-spec">
 <p class="app-desc"><b>Capabilities:</b> P1 memory capture; P2/P3 ESP PIN search; Delphi R32C P3 J2534 E², DataFlash, and confirmed R5F64524 ProgramFlash read with a local Save dialog; CEM identification and ESP firmware tools.</p>
 <p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN; P2 bench J2534 with an installed 32-bit vendor CAN driver.</p>
 <p class="app-desc"><b>Access:</b> Each $5 USD purchase adds one lifetime VIN token, or choose a $50 USD one-time unlimited 72-hour pass. Both require a confirmed V200 account.</p>
-<p class="app-desc">The single installer includes v60.9.14 Volvo Suite. Added pause and resume for P1 J2534 PIN searches while retaining the v60.9.13 reader, payment, admin, and signed-update behavior.</p>
+<p class="app-desc">The single installer includes v60.9.15 Volvo Suite. Corrected P1 J2534 resume progress, added measured ranking signal and memory-read stages, and packaged the P1 Windows worker. ESP firmware is unchanged.</p>
 </div>
 <details class="product-details"><summary>Capabilities and coverage</summary>
 <p class="app-desc"><b>P1:</b> ESP PIN search and known-PIN unlock; J2534 PIN search with pause/resume checkpoints and ranking progress; supported right-MCU EEPROM and full-flash reads with dual-read SHA-256. P1 search is experimental, and some backups are not clone-ready.</p>
@@ -761,7 +761,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 <p class="app-desc"><b>Limits:</b> Coverage depends on the CEM and firmware. On one bench P1 CEM, four ESP VIN reads and a two-pass J2534/V200 read succeeded. The P3 VIN retry was bench tested on one Delphi CEM. P2 live VIN reading and other variants need validation. Each new ESP firmware version clears saved VIN, PIN and search data on that ESP while paid access remains with the V200 account. Key programming, cloning, module writes and a complete early P2 28F400 OBD dump are not claimed.</p>
 </details>
 <div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers</div>
-<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.14/VolvoSuite_v60_9_14_Setup.exe">Download Setup EXE</a></div>
+<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.15/VolvoSuite_v60_9_15_Setup.exe">Download Setup EXE</a></div>
 <a class="app-desc" href="volvo-suite.html#downloads">Installer details and SHA-256 ↗</a>
 </article>
 <article class="appcard product-card" id="windowsFeatured" data-platform="windows" data-family="bmw windows" data-paid="true" data-search="winkfp bmw k+d-can kdcan programming ecu flashing exe" aria-labelledby="winkfpTitle">
@@ -1197,7 +1197,8 @@ async function reload(){
      ['star-mobile-downloads','volvosuite-v60.9.10','VolvoSuite_v60_9_10_Payment_Status_Setup.exe'],
      ['star-mobile-downloads','volvosuite-v60.9.11','VolvoSuite_v60_9_11_P1_Reader_Setup.exe'],
      ['star-mobile-downloads','volvosuite-v60.9.13','VolvoSuite_v60_9_13_Setup.exe'],
-     ['star-mobile-downloads','volvosuite-v60.9.14','VolvoSuite_v60_9_14_Setup.exe']
+     ['star-mobile-downloads','volvosuite-v60.9.14','VolvoSuite_v60_9_14_Setup.exe'],
+     ['star-mobile-downloads','volvosuite-v60.9.15','VolvoSuite_v60_9_15_Setup.exe']
    ];
    const volvoCounts = await Promise.all(volvoSpecs.map(async ([repo,tag,name]) => {
      const release = repo.endsWith('.') ? releases.find(r => !r.draft && r.tag_name === tag) :
