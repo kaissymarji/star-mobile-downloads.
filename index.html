@@ -762,7 +762,7 @@ html[data-theme] .searchrow input:focus-visible{outline:none}
 </details>
 <div class="card-meta"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers <span id="volvoSuiteDownloadsNote"></span></div>
 <div class="card-meta"><strong id="volvoSuiteAutoUpdates" aria-live="polite">—</strong> Automatic updates completed to v60.9.19</div>
-<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.19/VolvoSuite_v60_9_19_Clean_Setup.exe">Download Setup EXE</a></div>
+<div class="app-actions"><a class="download-btn" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.19/VolvoSuite_v60_9_19_Revision3_Setup.exe">Download Setup EXE</a></div>
 <a class="app-desc" href="volvo-suite.html#downloads">Installer details and SHA-256 ↗</a>
 </article>
 <article class="appcard product-card" id="windowsFeatured" data-platform="windows" data-family="bmw windows" data-paid="true" data-search="winkfp bmw k+d-can kdcan programming ecu flashing exe" aria-labelledby="winkfpTitle">
@@ -1210,7 +1210,7 @@ async function reload(){
      ['star-mobile-downloads','volvosuite-v60.9.16','VolvoSuite_v60_9_16_Setup.exe'],
       ['star-mobile-downloads','volvosuite-v60.9.17','VolvoSuite_v60_9_17_Setup.exe'],
        ['star-mobile-downloads','volvosuite-v60.9.18','VolvoSuite_v60_9_18_Setup.exe'],
-        ['star-mobile-downloads','volvosuite-v60.9.19','VolvoSuite_v60_9_19_Clean_Setup.exe']
+        ['star-mobile-downloads','volvosuite-v60.9.19','VolvoSuite_v60_9_19_Revision3_Setup.exe']
    ];
    try{
    const currentResponse=await fetch('https://api.github.com/repos/kaissymarji/star-mobile-downloads/releases?per_page=100',
@@ -1219,7 +1219,7 @@ async function reload(){
    const currentReleases=await currentResponse.json();
    if(!Array.isArray(currentReleases))throw Error('Invalid installer release feed');
    const byRepo={'star-mobile-downloads.':releases,'star-mobile-downloads':currentReleases};
-    let volvoTotal=11; // Downloads of the superseded v60.9.19 installer asset.
+    let volvoTotal=17; // Downloads of the two superseded v60.9.19 installer assets.
    for(const [repo,tag,name] of volvoSpecs){
      const release=byRepo[repo].find(item=>!item.draft&&item.tag_name===tag);
      const count=release?.assets?.find(asset=>asset.name===name&&asset.state==='uploaded')?.download_count;
