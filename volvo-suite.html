@@ -29,7 +29,7 @@
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
         <p>The v60.9.19 installer includes the launcher and P1, P2, and P3 tools, with updated P1 J2534 ranking and pause/resume. The early Delphi P3 J2534 PIN-search preview remains unverified. ESP firmware is unchanged.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.19/VolvoSuite_v60_9_19_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.19 installer</a></div>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.19/VolvoSuite_v60_9_19_Clean_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.19 installer</a></div>
         <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">732800e8078f8ff367cf5589ce5de801778170d0e3f31cf50431aed30329a0cc</code></p>
         <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers <span id="volvoSuiteDownloadsNote"></span>.</p>
         <p class="small"><strong id="volvoSuiteAutoUpdates" aria-live="polite">—</strong> Automatic updates completed to v60.9.19. This counts signed-in accounts that reported a successful automatic installation. The app sends the installed version with its existing V200 sign-in; no VIN, PIN, or device ID is sent for this count.</p>
@@ -147,7 +147,7 @@
     ['star-mobile-downloads','volvosuite-v60.9.16','VolvoSuite_v60_9_16_Setup.exe'],
      ['star-mobile-downloads','volvosuite-v60.9.17','VolvoSuite_v60_9_17_Setup.exe'],
      ['star-mobile-downloads','volvosuite-v60.9.18','VolvoSuite_v60_9_18_Setup.exe'],
-     ['star-mobile-downloads','volvosuite-v60.9.19','VolvoSuite_v60_9_19_Setup.exe']
+     ['star-mobile-downloads','volvosuite-v60.9.19','VolvoSuite_v60_9_19_Clean_Setup.exe']
   ];
   const snapshot={count:60,asOf:'Dec 24, 2026, 10:12 UTC'};
   const note=document.getElementById('volvoSuiteDownloadsNote');
@@ -163,7 +163,7 @@
     .then(([legacy,current])=>{
       if(!Array.isArray(legacy)||!Array.isArray(current))throw new Error('Invalid release feed');
       const byRepo={'star-mobile-downloads.':legacy,'star-mobile-downloads':current};
-      let total=0;
+      let total=11; // Downloads of the superseded v60.9.19 installer asset.
       for(const [repo,tag,name] of downloads){
         const release=byRepo[repo].find(item=>!item.draft&&item.tag_name===tag);
         const count=release?.assets?.find(asset=>asset.name===name&&asset.state==='uploaded')?.download_count;
