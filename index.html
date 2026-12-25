@@ -1175,7 +1175,7 @@ function render(){
   return '<article class="appcard release-card"><div class="card-label">'+(a.family==="windows"?"WINDOWS · $5":"ANDROID · FREE")+(latest?"":" · ARCHIVE")+'</div><h3 class="app-name">'+safe(a.title)+'</h3><div class="card-spec"><p class="app-desc"><b>Does:</b> '+safe(subtitle)+'</p><p class="app-desc interface-spec"><b>'+safe(hardwareLabel)+':</b> '+safe(hardware)+'</p></div>'+(a.family==="windows"?'<p class="app-desc">Sign in and pay $5 inside the software.</p>':'')+'<div class="card-meta"><strong>'+safe(version(a))+'</strong> · '+format(a.count)+' downloads</div><details class="product-details"><summary>Hardware &amp; upload date</summary><p>'+devices.map(safe).join(" · ")+'</p><p><time'+(valid?' datetime="'+safe(date)+'"':'')+'>'+safe(dateLabel)+'</time></p></details><a class="download-btn" href="'+safe(a.url)+'">Download '+(a.family==="windows"?"EXE":"APK")+'</a></article>';
  }).join("");
 }
-const VOLVO_DOWNLOAD_SNAPSHOT = {count:60, asOf:'Dec 24, 2026, 10:12 UTC'};
+const VOLVO_DOWNLOAD_SNAPSHOT = {count:79, asOf:'Dec 25, 2026, 10:49 UTC'};
 function showVolvoDownloadCount(count, live){
  const output=$("volvoSuiteDownloads"), note=$("volvoSuiteDownloadsNote");
  if(output) output.textContent=count.toLocaleString('en-US');
