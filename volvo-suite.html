@@ -28,11 +28,11 @@
     <div class="grid" style="grid-template-columns:1fr">
       <section class="card" id="downloads">
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
-        <p>The v60.9.19 installer includes the launcher and P1, P2, and P3 tools, with updated P1 J2534 ranking and pause/resume. The early Delphi P3 J2534 PIN-search preview remains unverified. ESP firmware is unchanged.</p>
-        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.19/VolvoSuite_v60_9_19_Revision3_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.19 installer</a></div>
-        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">732800e8078f8ff367cf5589ce5de801778170d0e3f31cf50431aed30329a0cc</code></p>
+        <p>The v60.9.20 installer includes the launcher and P1, P2, and P3 tools, with restored late Delphi P3 identification and external E² read recovery. P1, P2, and ESP firmware carry over from the prior release. Early Delphi P3 J2534 PIN search remains an experimental preview.</p>
+        <div class="buttons"><a class="button" href="https://github.com/kaissymarji/star-mobile-downloads/releases/download/volvosuite-v60.9.20/VolvoSuite_v60_9_20_Setup.exe">Download Volvo Suite P1/P2/P3 · v60.9.20 installer</a></div>
+        <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">bcb9c0a45d1a322e6a39d41b32124ad7ea0925186c2abdc7ffc803ba7dc72b90</code></p>
         <p class="small"><strong id="volvoSuiteDownloads" aria-live="polite">—</strong> GitHub downloads across published Volvo Suite installers <span id="volvoSuiteDownloadsNote"></span>.</p>
-        <p class="small"><strong id="volvoSuiteAutoUpdates" aria-live="polite">—</strong> Automatic updates completed to v60.9.19. This counts signed-in accounts that reported a successful automatic installation. The app sends the installed version with its existing V200 sign-in; no VIN, PIN, or device ID is sent for this count.</p>
+        <p class="small"><strong id="volvoSuiteAutoUpdates" aria-live="polite">—</strong> Automatic updates completed to v60.9.20. This counts signed-in accounts that reported a successful automatic installation. The app sends the installed version with its existing V200 sign-in; no VIN, PIN, or device ID is sent for this count.</p>
         <div id="setup" style="margin-top:20px">
           <h2>Build your own ESP32-S3 hardware</h2>
           <p>Use the parts list, assembly notes and board diagrams below to prepare your own bench electronics and plan a matching tray and removable cover. The Volvo Suite installer above includes the illustrated assembly guide and printable files.</p>
@@ -147,7 +147,8 @@
     ['star-mobile-downloads','volvosuite-v60.9.16','VolvoSuite_v60_9_16_Setup.exe'],
      ['star-mobile-downloads','volvosuite-v60.9.17','VolvoSuite_v60_9_17_Setup.exe'],
      ['star-mobile-downloads','volvosuite-v60.9.18','VolvoSuite_v60_9_18_Setup.exe'],
-     ['star-mobile-downloads','volvosuite-v60.9.19','VolvoSuite_v60_9_19_Revision3_Setup.exe']
+     ['star-mobile-downloads','volvosuite-v60.9.19','VolvoSuite_v60_9_19_Revision3_Setup.exe'],
+     ['star-mobile-downloads','volvosuite-v60.9.20','VolvoSuite_v60_9_20_Setup.exe']
   ];
   const snapshot={count:79,asOf:'Dec 25, 2026, 10:49 UTC'};
   const note=document.getElementById('volvoSuiteDownloadsNote');
@@ -288,14 +289,14 @@
 (() => {
   const output = document.getElementById('volvoSuiteAutoUpdates');
   if (!output) return;
-  fetch('https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/suite/api/update-count?version=60.9.19',
+  fetch('https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/suite/api/update-count?version=60.9.20',
     {cache:'no-store', credentials:'omit'})
     .then(response => {
       if (!response.ok) throw new Error('Update count unavailable');
       return response.json();
     })
     .then(data => {
-      if (data.version !== '60.9.19' || data.scope !== 'reported_automatic_updates' ||
+      if (data.version !== '60.9.20' || data.scope !== 'reported_automatic_updates' ||
           !Number.isSafeInteger(data.updated_users) || data.updated_users < 0)
         throw new Error('Invalid update count');
       output.textContent = data.updated_users.toLocaleString('en-US');
